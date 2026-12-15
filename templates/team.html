@@ -8,16 +8,21 @@
   <style>
     :root {
       color-scheme: dark;
-      --bg: #070a14;
-      --panel: rgba(13, 19, 37, .96);
-      --panel-2: #111a31;
-      --line: rgba(133, 153, 213, .19);
-      --line-soft: rgba(133, 153, 213, .1);
-      --blue: #42d8f5;
-      --blue-2: #76b8ff;
-      --purple: #8b5cf6;
-      --text: #eef2ff;
-      --muted: #9aa8c8;
+      --bg: #050817;
+      --panel: rgba(12, 21, 48, .96);
+      --panel-2: #090f25;
+      --line: rgba(122, 145, 199, .22);
+      --line-soft: rgba(122, 145, 199, .12);
+      --blue: #168bff;
+      --blue-2: #5aa4ff;
+      --cyan: #00d9ff;
+      --purple: #853bff;
+      --violet: #b34dff;
+      --success: #00dda0;
+      --warning: #ffbd38;
+      --danger: #ff4778;
+      --text: #f4f7ff;
+      --muted: #a5b3d3;
     }
     * { box-sizing: border-box; }
     body {
@@ -28,9 +33,9 @@
       margin: 0;
       color: var(--text);
       background:
-        radial-gradient(ellipse at 6% 3%, rgba(111, 63, 238, .16), transparent 34rem),
-        radial-gradient(ellipse at 90% 14%, rgba(25, 167, 224, .12), transparent 32rem),
-        linear-gradient(145deg, #070a14, #0b1020 55%, #080b16);
+        radial-gradient(ellipse at 6% 3%, rgba(133, 59, 255, .18), transparent 34rem),
+        radial-gradient(ellipse at 90% 14%, rgba(22, 139, 255, .14), transparent 32rem),
+        linear-gradient(145deg, #050817, #090f25 55%, #050817);
       font-family: Inter, ui-sans-serif, system-ui, sans-serif;
     }
     .web3-background { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: radial-gradient(ellipse at 54% 100%, rgba(82, 61, 190, .12), transparent 36rem); animation: backdrop-drift 56s ease-in-out infinite alternate; will-change: transform; }
@@ -41,17 +46,17 @@
       .web3-background { animation: none; will-change: auto; }
       .signal-dot.running { animation: none; }
     }
-    .app-shell { position: relative; z-index: 1; display: grid; min-width: 0; min-height: 100vh; grid-template-columns: 188px minmax(0, 1fr); grid-template-rows: 68px minmax(0, 1fr) 42px; }
-    .topbar, .footer { background: #080c18; border-color: var(--line-soft); }
-    .topbar { position: relative; z-index: 20; grid-column: 2; grid-row: 1; border-bottom: 1px solid var(--line-soft); }
+    .app-shell { position: relative; z-index: 1; display: grid; min-width: 0; min-height: 100vh; grid-template-columns: 220px minmax(0, 1fr); grid-template-rows: 68px minmax(0, 1fr) 42px; }
+    .topbar, .footer { background: #070c1b; border-color: var(--line-soft); }
+    .topbar { position: sticky; top: 0; z-index: 20; grid-column: 2; grid-row: 1; border-bottom: 1px solid var(--line-soft); }
     .footer { grid-column: 2; grid-row: 3; border-top: 1px solid var(--line-soft); }
     .layout { display: contents; min-width: 0; min-height: 0; }
-    .sidebar { position: sticky; top: 0; grid-column: 1; grid-row: 1 / 4; display: flex; min-width: 0; height: 100vh; flex-direction: column; justify-content: space-between; border-right: 1px solid var(--line-soft); background: #080c18; }
+    .sidebar { position: sticky; top: 0; grid-column: 1; grid-row: 1 / 4; display: flex; min-width: 0; height: 100vh; flex-direction: column; justify-content: space-between; border-right: 1px solid var(--line-soft); background: linear-gradient(180deg, #070c1b, #080d20 72%, #070b18); }
     .sidebar-brand { min-height: 68px; border-bottom: 1px solid var(--line-soft); }
     .sidebar-brand-mark { width: 36px; height: 36px; flex: 0 0 36px; border-radius: 12px; }
     .sidebar-brand-mark svg { width: 23px; height: 23px; }
     .content { grid-column: 2; grid-row: 2; min-width: 0; padding: 16px clamp(16px, 2.2vw, 30px) 24px; }
-    .panel { background: linear-gradient(145deg, rgba(17, 25, 47, .99), rgba(10, 15, 30, .99)); border: 1px solid var(--line); box-shadow: 0 8px 18px rgba(0, 0, 0, .22), inset 0 1px rgba(214, 226, 255, .035); }
+    .panel { background: linear-gradient(145deg, rgba(12, 21, 48, .98), rgba(7, 12, 30, .98)); border: 1px solid var(--line); box-shadow: 0 12px 30px rgba(0, 0, 0, .26), inset 0 1px rgba(214, 226, 255, .05); }
     .panel { border-radius: 18px; transition: border-color .14s ease; }
     .panel:hover { border-color: rgba(104, 183, 245, .3); }
     .command-hero { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(320px, .9fr); grid-template-rows: auto minmax(112px, 1fr); gap: 10px 14px; align-items: stretch; }
@@ -124,7 +129,8 @@
     .muted { color: var(--muted); }
     body .text-cyan-100 { color: var(--text); }
     body .text-cyan-200, body .text-blue-200 { color: #d6def5; }
-    body .text-cyan-300, body .text-blue-100 { color: var(--blue); }
+    body .text-cyan-300 { color: var(--cyan); }
+    body .text-blue-100 { color: var(--blue); }
     body [class~="bg-blue-900/60"], body [class~="bg-blue-900/40"], body [class~="bg-blue-900/30"] { background-color: rgba(39, 62, 120, .25); }
     body [class~="border-blue-900/60"] { border-color: rgba(112, 140, 211, .2); }
     body [class~="bg-slate-950/30"] { background-color: rgba(5, 9, 20, .48); }
@@ -151,8 +157,7 @@
     .metric-value.status-pill { display: inline-flex; margin-top: 5px; border-radius: 999px; padding: 3px 9px; font-size: 11px; letter-spacing: .06em; line-height: 1.4; text-transform: uppercase; }
     .mode-pill { display: inline-flex; margin-top: 5px; border: 1px solid transparent; border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 700; letter-spacing: .04em; line-height: 1.4; }
     .mode-pill.pending { color: #c0c7cc; background: rgba(140, 150, 158, .14); }
-    .mode-pill.dry-run { border-color: rgba(201, 171, 109, .2); color: #d9c596; background: rgba(201, 171, 109, .1); }
-    .mode-pill.live { border-color: rgba(111, 193, 157, .2); color: #a4d6bd; background: rgba(111, 193, 157, .1); }
+    .mode-pill.read-only { border-color: rgba(111, 193, 157, .2); color: #a4d6bd; background: rgba(111, 193, 157, .1); }
     .control { border: 1px solid rgba(123, 147, 211, .2); background: rgba(42, 57, 100, .25); color: #e7ebff; transition: border-color .18s ease, background-color .18s ease, transform .18s ease, box-shadow .18s ease; }
     .control:hover:not(:disabled) { border-color: rgba(118, 184, 255, .42); background-color: rgba(55, 74, 131, .35); transform: translateY(-1px); }
     .control:focus-visible, .nav-item:focus-visible, .account-row:focus-visible, .save:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
@@ -169,12 +174,12 @@
     .account-row { border: 1px solid transparent; transition: border-color .18s ease, background-color .18s ease; }
     .account-row:hover, .account-row.selected { border-color: rgba(114, 132, 226, .32); background: rgba(80, 68, 168, .12); }
     .status-pill { transition: color .2s ease, background .2s ease; }
-    .status-running { color: #a4d6bd; background: rgba(111, 193, 157, .12); }
-    .status-paused { color: #d9c596; background: rgba(201, 171, 109, .11); }
-    .status-error { color: #d6a5ab; background: rgba(175, 101, 111, .12); }
+    .status-running { color: #8af0c9; background: rgba(0, 221, 160, .12); }
+    .status-paused { color: #ffd27b; background: rgba(255, 189, 56, .12); }
+    .status-error { color: #ff9caf; background: rgba(255, 71, 120, .13); }
     .status-stopped { color: #c0c7cc; background: rgba(140, 150, 158, .12); }
-    .status-suspended { color: #d6a5ab; background: rgba(175, 101, 111, .15); }
-    .status-restricted, .status-rate_limited { color: #d9c596; background: rgba(201, 171, 109, .11); }
+    .status-suspended { color: #ff9caf; background: rgba(255, 71, 120, .16); }
+    .status-restricted, .status-rate_limited { color: #ffd27b; background: rgba(255, 189, 56, .12); }
     .account-health { border-top: 1px solid var(--line-soft); }
     .health-track { height: 6px; overflow: hidden; border-radius: 999px; background: rgba(255, 255, 255, .075); }
     .health-fill { height: 100%; border-radius: inherit; transition: width .35s ease; }
@@ -225,8 +230,26 @@
     .quick-action { display: flex; min-height: 54px; align-items: center; gap: 10px; border: 1px solid var(--line-soft); border-radius: 11px; background: rgba(5, 9, 20, .35); padding: 10px; color: #e1e9ff; text-align: left; transition: border-color .16s ease, background .16s ease; }
     .quick-action:hover { border-color: rgba(66, 216, 245, .4); background: rgba(66, 216, 245, .06); }
     .quick-action-icon { display: grid; width: 30px; height: 30px; flex: 0 0 30px; place-items: center; border-radius: 9px; background: rgba(81, 92, 207, .2); color: #89d9ff; }
+    .mobile-brand, .mobile-menu-toggle, .mobile-bottom-nav, .mobile-more-menu { display: none; }
+    .page-header { border-bottom: 1px solid var(--line-soft); padding-bottom: 12px; }
+    .page-header h1 { color: var(--text); }
+    .page-header p { font-size: 12px; }
+    .account-row, .overview-account-card { background: linear-gradient(140deg, rgba(16, 28, 62, .94), rgba(8, 14, 33, .96)); }
+    .field, .workspace-search input { background-color: rgba(4, 8, 21, .78); }
+    .control, .quick-action { min-height: 40px; }
+    .inbox-workspace { border-color: var(--line); border-radius: 16px; }
+    .inbox-conversation-list { background: rgba(4, 8, 21, .42); }
+    .inbox-message.incoming { border: 1px solid rgba(22, 139, 255, .2); background: rgba(11, 24, 52, .9); }
+    .inbox-message.outgoing { margin-left: auto; border: 1px solid rgba(133, 59, 255, .25); background: linear-gradient(135deg, rgba(74, 44, 143, .46), rgba(22, 83, 153, .38)); }
+    .metric[data-metric="status"] { --metric-accent: var(--cyan); --metric-ring: rgba(0, 217, 255, .24); }
+    .metric[data-metric="targets"] { --metric-accent: var(--violet); --metric-ring: rgba(179, 77, 255, .28); }
+    .metric[data-metric="follows"] { --metric-accent: var(--success); --metric-ring: rgba(0, 221, 160, .24); }
+    .metric[data-metric="mode"] { --metric-accent: var(--blue); --metric-ring: rgba(22, 139, 255, .26); }
+    .keyword-chips { display: flex; min-height: 28px; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .keyword-chip { display: inline-flex; min-height: 26px; align-items: center; gap: 6px; border: 1px solid rgba(22, 139, 255, .22); border-radius: 999px; background: rgba(22, 139, 255, .09); padding: 4px 9px; color: #d7e9ff; font-size: 10px; font-weight: 650; }
+    .keyword-chip::before { width: 5px; height: 5px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 8px rgba(0, 217, 255, .48); content: ""; }
     @media (max-width: 1120px) {
-      .app-shell { grid-template-columns: 172px minmax(0, 1fr); }
+      .app-shell { grid-template-columns: 188px minmax(0, 1fr); }
       .overview-account-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 800px) {
@@ -258,7 +281,7 @@
       .topbar-actions { gap: 7px; }
       .topbar #logout { padding: 8px 9px; font-size: 10px; }
       .workspace-search { width: auto; min-width: 0; flex: 1; }
-      .workspace-search input { height: 34px; padding-right: 10px; }
+      .workspace-search input { height: 44px; padding-right: 10px; }
       .workspace-search kbd { display: none; }
       .account-mark { width: 48px; height: 48px; }
       .account-mark svg { width: 28px; height: 28px; }
@@ -279,12 +302,102 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
+    @media (max-width: 800px) {
+      .app-shell { display: flex; min-height: 100vh; flex-direction: column; }
+      .topbar { position: sticky; top: 0; z-index: 40; min-height: 62px; justify-content: flex-start; gap: 10px; padding: 8px 12px; background: #070c1b; }
+      .mobile-menu-toggle { display: grid; width: 44px; height: 44px; flex: 0 0 44px; place-items: center; border: 1px solid var(--line); border-radius: 12px; background: rgba(12, 21, 48, .95); color: var(--text); }
+      .mobile-menu-toggle svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-width: 1.8; }
+      .mobile-brand { display: flex; min-width: 0; flex: 0 0 auto; align-items: center; gap: 7px; color: var(--text); text-decoration: none; }
+      .mobile-brand .brand-mark { width: 34px; height: 34px; border-radius: 10px; }
+      .mobile-brand .brand-mark svg { width: 21px; height: 21px; }
+      .mobile-brand-copy { max-width: 92px; font-size: 10px; font-weight: 750; line-height: 1.15; }
+      .mobile-brand-copy span { display: block; color: var(--muted); font-size: 9px; font-weight: 500; }
+      .workspace-search { width: auto; min-width: 0; flex: 1; }
+      .workspace-search input { height: 44px; padding-right: 8px; }
+      .workspace-search kbd { display: none; }
+      .topbar-actions { gap: 6px; }
+      .topbar #logout { display: none; }
+      .topbar .user-chip { display: grid; width: 44px; height: 44px; flex: 0 0 44px; place-items: center; border: 0; background: transparent; padding: 0; }
+      .topbar .user-chip > span:not(.user-avatar) { display: none; }
+      .topbar .user-avatar { width: 40px; height: 40px; }
+      .layout { display: block; min-height: 0; flex: 1; }
+      .layout > .sidebar { display: none; }
+      .content { min-height: 0; padding: 14px 12px calc(92px + env(safe-area-inset-bottom)); }
+      .content > div { gap: 12px; }
+      .content button, .content input, .content select { min-height: 44px; }
+      .app-shell > .footer { display: none; }
+      .mobile-bottom-nav { position: fixed; right: 0; bottom: 0; left: 0; z-index: 50; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; border-top: 1px solid rgba(122, 145, 199, .24); background: #070c1b; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); box-shadow: 0 -12px 32px rgba(0, 0, 0, .38); }
+      .mobile-nav-item { display: flex; min-width: 0; min-height: 52px; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border: 1px solid transparent; border-radius: 11px; background: transparent; color: #91a1c4; font-size: 9px; font-weight: 650; text-decoration: none; }
+      .mobile-nav-item { position: relative; }
+      .mobile-nav-item svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+      .mobile-nav-item.active, .mobile-nav-item[aria-current="page"] { border-color: rgba(0, 217, 255, .16); background: linear-gradient(145deg, rgba(22, 139, 255, .18), rgba(133, 59, 255, .15)); color: #f4f7ff; }
+      .mobile-nav-item.active svg, .mobile-nav-item[aria-current="page"] svg { color: var(--cyan); }
+      .mobile-nav-item .mobile-menu-count { position: absolute; top: 2px; right: 12%; margin: 0; padding: 1px 5px; font-size: 8px; }
+      .mobile-more-menu { position: fixed; right: 12px; bottom: calc(70px + env(safe-area-inset-bottom)); left: 12px; z-index: 60; display: grid; gap: 4px; border: 1px solid var(--line); border-radius: 16px; background: #0a1125; padding: 8px; box-shadow: 0 20px 50px rgba(0, 0, 0, .48); }
+      .mobile-more-menu.hidden { display: none; }
+      .mobile-more-item { display: flex; min-height: 44px; align-items: center; gap: 10px; border-radius: 10px; padding: 9px 11px; color: #dce5ff; font-size: 13px; text-decoration: none; }
+      .mobile-more-item:hover, .mobile-more-item:focus-visible { background: rgba(22, 139, 255, .12); outline: none; }
+      .mobile-more-item svg { width: 18px; height: 18px; color: var(--cyan); fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+      .mobile-menu-count { margin-left: auto; border-radius: 999px; background: rgba(179, 77, 255, .22); padding: 2px 7px; color: #eadbff; font-size: 10px; font-weight: 700; }
+      .command-hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; gap: 10px; }
+      .hero-welcome, .hero-brand-card, .engine-panel { grid-column: 1; grid-row: auto; }
+      .hero-welcome h2 { font-size: 21px; }
+      .hero-brand-card { min-height: 86px; }
+      .hero-brand-copy { padding: 14px 16px; }
+      .hero-brand-mark { width: 44px; height: 44px; flex-basis: 44px; }
+      .hero-brand-mark svg { width: 28px; height: 28px; }
+      .hero-brand-title { font-size: 20px; }
+      .engine-panel { display: block; padding: 12px; }
+      .command-hero:not(.overview-active) .engine-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 10px; }
+      .command-hero:not(.overview-active) .engine-selected { border-left: 0; padding-left: 0; }
+      .command-hero:not(.overview-active) .engine-controls { grid-column: 1; }
+      .command-hero:not(.overview-active) .engine-control-footer { grid-column: 2; }
+      [aria-label="Worker performance summary"] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .metric { min-height: 68px; padding: 10px; }
+      .metric-icon { width: 34px; height: 34px; flex-basis: 34px; }
+      .overview-layout { grid-template-columns: minmax(0, 1fr); }
+      .overview-account-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .inbox-workspace { height: calc(100dvh - 228px); min-height: 380px; grid-template-rows: minmax(120px, .7fr) minmax(0, 1.3fr); }
+      .inbox-workspace > div { min-height: 0; }
+      .inbox-conversation-list { max-height: 100%; }
+      .page-header { margin-bottom: 8px; }
+    }
+    @media (max-width: 560px) {
+      .topbar { gap: 7px; padding-right: 9px; padding-left: 9px; }
+      .mobile-brand-copy { max-width: 76px; font-size: 9px; }
+      .mobile-brand-copy span { font-size: 8px; }
+      .mobile-menu-toggle { width: 44px; height: 44px; flex-basis: 44px; }
+      .topbar-actions { gap: 5px; }
+      .topbar .icon-control { width: 44px; height: 44px; }
+      .content { padding-right: 10px; padding-left: 10px; }
+      .hero-welcome h2 { font-size: 19px; }
+      .hero-brand-copy { gap: 10px; padding: 12px; }
+      .hero-brand-title { font-size: 17px; }
+      .hero-brand-subtitle { margin-top: 4px; font-size: 9px; }
+      .hero-orbit-art { right: -24%; width: 68%; }
+      .engine-controls .control, .engine-control-footer .control { min-height: 44px; }
+      .overview-account-grid { grid-template-columns: minmax(0, 1fr); }
+      .inbox-workspace { height: calc(100dvh - 204px); min-height: 360px; }
+      #inbox > .mb-3.flex { align-items: stretch; }
+      #inbox-search { min-width: 0; flex: 1; }
+      #inbox-account { max-width: 42%; }
+      .inbox-message { max-width: 92%; }
+      .mobile-more-menu { right: 8px; left: 8px; }
+      .toast { right: 10px !important; bottom: calc(76px + env(safe-area-inset-bottom)) !important; left: 10px !important; max-width: none !important; }
+    }
   </style>
 </head>
 <body>
   {% include "web3_background.html" %}
   <div class="app-shell">
     <header class="topbar flex items-center justify-between gap-5 px-5">
+      <button id="mobile-menu-toggle" class="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="mobile-more-menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+      </button>
+      <a class="mobile-brand" href="#overview" aria-label="VroidStudio Signal Engine home">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M15.8 15.1C12.6 7.1 7.2 3.3 3.3 4.7-.5 6.1 1.7 12.8 7 15.5c-2.9.9-4.9 3.2-4.4 5.7.7 3.5 6.7 2.4 10.1-1.6l3.1-3.6Zm.4 0c3.1-8 8.6-11.8 12.5-10.4 3.8 1.4 1.6 8.1-3.7 10.8 2.9.9 4.9 3.2 4.4 5.7-.7 3.5-6.7 2.4-10.1-1.6l-3.1-3.6Zm-.2 1.9c-1.9 1.6-4.1 2.5-6.4 2.3 1.9 3.5 4.5 6.1 6.4 6.1s4.5-2.6 6.4-6.1c-2.3.2-4.5-.7-6.4-2.3Z"/></svg></span>
+        <span class="mobile-brand-copy">VroidStudio<span>Signal Engine</span></span>
+      </a>
       <div class="workspace-search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
         <input id="workspace-search" class="field" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="workspace-search-results" placeholder="Search accounts or pages…">
@@ -315,7 +428,7 @@
           <a class="nav-item flex items-center gap-4 px-5 py-4 text-sm" href="#inbox" data-page-nav="inbox"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="m4 7 8 6 8-6M3.5 15h4l1.5 2h6l1.5-2h4"></path></svg></span><span class="flex-1">Inbox</span><span id="inbox-nav-count" class="hidden rounded-full bg-cyan-500 px-1.5 py-0.5 text-[10px] font-bold text-slate-950"></span></a>
           <a id="notifications-nav" class="nav-item flex items-center gap-4 px-5 py-4 text-sm" href="#notifications" data-page-nav="notifications"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-2.5 7-2.5 9h17C20.5 16 18 16 18 9ZM10 21h4"></path></svg></span><span class="flex-1">Notifications</span><span id="notifications-nav-count" class="hidden rounded-full bg-rose-500 px-1.5 py-0.5 text-[10px] font-bold text-white"></span></a>
           <a class="nav-item flex items-center gap-4 px-5 py-4 text-sm" href="#discovery" data-page-nav="discovery"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 5 5M8.5 12.5l2-4 4 2-2 4z"></path></svg></span>Discovery & settings</a>
-          <a class="nav-item flex items-center gap-4 px-5 py-4 text-sm" href="#overview-followbacks" data-section-nav="overview-followbacks" data-section-page="overview"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 12h15M12 5l7 7-7 7"></path><path d="M4 5v14"></path></svg></span>Followbacks</a>
+          <a class="nav-item flex items-center gap-4 px-5 py-4 text-sm" href="#followbacks" data-page-nav="followbacks"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 12h15M12 5l7 7-7 7"></path><path d="M4 5v14"></path></svg></span>Followbacks</a>
           <a class="nav-item flex items-center gap-4 px-5 py-4 text-sm" href="#accounts" data-section-nav="accounts" data-section-page="accounts"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 4.8-3 8-7 10-4-2-7-5.2-7-10V6z"></path><path d="m9 12 2 2 4-4"></path></svg></span>Safety</a>
         </nav>
         <div class="sidebar-status">
@@ -325,7 +438,7 @@
         </div>
       </aside>
       <main class="content">
-        <div class="mx-auto max-w-[1280px] space-y-4">
+        <div class="mx-auto max-w-[1440px] space-y-4">
           <div id="emergency-banner" class="hidden rounded-xl border border-rose-400/50 bg-rose-500/15 p-3 text-sm text-rose-100"><strong>Global emergency stop is active.</strong> Automated workers are stopped. <span id="emergency-reason"></span></div>
           <div id="page-header" class="page-header hidden"><h1 id="page-title">Overview</h1><p id="page-description"></p></div>
           <section id="selected-worker-panel" class="command-hero overview-active" aria-label="Engine status and account controls">
@@ -363,9 +476,9 @@
 
           <section data-page-view="overview" aria-label="Worker performance summary" class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             <div class="panel metric flex items-center gap-3 p-3" data-metric="status"><div class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2.2-6 4.6 12 2.2-6H21"></path></svg></div><div class="min-w-0"><p class="eyebrow">Workers running</p><strong id="status" class="metric-value status-pill status-stopped">—</strong></div></div>
-            <div class="panel metric flex items-center gap-3 p-3" data-metric="targets"><div class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M22 12h-3M12 22v-3M2 12h3"></path></svg></div><div class="min-w-0"><p class="eyebrow">Matched targets</p><strong id="targets-count" class="metric-value">—</strong></div></div>
-            <div class="panel metric flex items-center gap-3 p-3" data-metric="follows"><div class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.8 20v-1.5a6.2 6.2 0 0 1 12.4 0V20zM19 8v6M16 11h6"></path></svg></div><div class="min-w-0"><p class="eyebrow">Followed today</p><strong id="follows" class="metric-value">—</strong></div></div>
-            <div class="panel metric flex items-center gap-3 p-3" data-metric="mode"><div class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 4.8-3 8-7 10-4-2-7-5.2-7-10V6z"></path><path d="m9 12 2 2 4-4"></path></svg></div><div class="min-w-0"><p class="eyebrow">Accounts in dry run</p><strong id="mode" class="mode-pill pending">—</strong></div></div>
+            <div class="panel metric flex items-center gap-3 p-3" data-metric="targets"><div class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M22 12h-3M12 22v-3M2 12h3"></path></svg></div><div class="min-w-0"><p class="eyebrow">Profiles discovered</p><strong id="targets-count" class="metric-value">—</strong></div></div>
+            <div class="panel metric flex items-center gap-3 p-3" data-metric="follows"><div class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.8 20v-1.5a6.2 6.2 0 0 1 12.4 0V20zM19 8v6M16 11h6"></path></svg></div><div class="min-w-0"><p class="eyebrow">Follow actions today</p><strong id="follows" class="metric-value">—</strong></div></div>
+            <div class="panel metric flex items-center gap-3 p-3" data-metric="mode"><div class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 4.8-3 8-7 10-4-2-7-5.2-7-10V6z"></path><path d="m9 12 2 2 4-4"></path></svg></div><div class="min-w-0"><p class="eyebrow">Discovery mode</p><strong id="mode" class="mode-pill pending">—</strong></div></div>
           </section>
 
           <section id="overview-workspace" data-page-view="overview" class="overview-layout">
@@ -404,16 +517,25 @@
             </article>
           </section>
 
-          <section id="followed-accounts" data-page-view="accounts" class="panel rounded-xl p-4">
+          <section id="followbacks" data-page-view="followbacks" class="panel rounded-xl p-4">
             <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <h2 class="flex items-center gap-2 font-bold"><span class="text-xl text-cyan-300">♟</span>Followed accounts <span id="followed-account-count" class="rounded-full bg-blue-900/60 px-2 py-0.5 text-xs text-cyan-200">0</span></h2>
+              <div><h2 class="flex items-center gap-2 font-bold"><span class="text-xl text-cyan-300">↗</span>Followback requests <span id="followback-page-count" class="rounded-full bg-blue-900/60 px-2 py-0.5 text-xs text-cyan-200">0</span></h2><p class="mt-1 text-xs muted">Choose whether to follow a recent follower back or start a conversation. Nothing is sent until you choose an action.</p></div>
+              <button id="followback-page-refresh" type="button" class="control rounded-lg px-3 py-2 text-xs font-bold">Refresh</button>
+            </div>
+            <p id="followback-page-status" class="mb-3 min-h-4 text-xs muted">Loading recent followers...</p>
+            <div id="followback-page-list" class="grid gap-2 lg:grid-cols-2"><p class="text-sm muted">Recent followers will appear here.</p></div>
+          </section>
+
+          <section id="account-suggestions" data-page-view="accounts" class="panel rounded-xl p-4">
+            <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <div><h2 class="flex items-center gap-2 font-bold"><span class="text-xl text-cyan-300">♟</span>Discovered accounts <span id="suggested-account-count" class="rounded-full bg-blue-900/60 px-2 py-0.5 text-xs text-cyan-200">0</span></h2><p class="mt-1 text-xs muted">Review matching profiles and follow them individually. Discovery never follows accounts; the daily account limit still applies.</p></div>
               <div class="flex items-center gap-2">
-                <span id="followed-account-page" class="text-xs muted">Page 1 of 1</span>
-                <button id="followed-accounts-prev" type="button" onclick="changeFollowedAccountsPage(-1)" class="control rounded-lg px-3 py-2 text-xs font-bold" disabled>Previous</button>
-                <button id="followed-accounts-next" type="button" onclick="changeFollowedAccountsPage(1)" class="control rounded-lg px-3 py-2 text-xs font-bold" disabled>Next</button>
+                <span id="suggested-account-page" class="text-xs muted">Page 1 of 1</span>
+                <button id="suggested-accounts-prev" type="button" onclick="changeSuggestedAccountsPage(-1)" class="control rounded-lg px-3 py-2 text-xs font-bold" disabled>Previous</button>
+                <button id="suggested-accounts-next" type="button" onclick="changeSuggestedAccountsPage(1)" class="control rounded-lg px-3 py-2 text-xs font-bold" disabled>Next</button>
               </div>
             </div>
-            <div id="followed-account-list" class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3"><p class="text-sm muted">Select a connected account to see the accounts it follows.</p></div>
+            <div id="suggested-account-list" class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3"><p class="text-sm muted">Select a connected account to see discovered profiles.</p></div>
           </section>
 
           <section id="accounts" data-page-view="accounts" class="panel rounded-xl p-4">
@@ -463,14 +585,27 @@
           <section id="empty" data-page-view="discovery" class="panel rounded-xl p-8 text-center muted">Connect an account or select one above to manage its worker.</section>
           <section id="account-view" data-page-view="discovery" class="hidden space-y-3">
             <div id="warning" class="hidden rounded-xl border border-amber-400/40 bg-amber-400/10 p-3 text-sm text-amber-200"></div>
-            <section id="post-discovery" class="panel rounded-xl p-4"><h2 class="mb-2 flex items-center gap-2 font-bold"><span class="text-xl text-cyan-300">↗</span>Discover from one post</h2><p class="mb-3 text-xs muted">Use one source at a time. This accepts only a Bluesky post URL, temporarily pauses tag discovery, processes that post's likers, then resumes tag discovery automatically.</p><form id="post-import-form" class="flex flex-col gap-2 sm:flex-row"><input id="post-url" required type="url" pattern="https://bsky\.app/profile/[^/]+/post/[^/?#]+" class="field min-w-0 flex-1 rounded-lg px-3 py-2 text-sm" placeholder="https://bsky.app/profile/name.bsky.social/post/..."><button class="control start rounded-lg px-4 py-2 text-sm font-bold">Discover and follow</button></form><p id="post-import-message" class="mt-2 min-h-4 text-xs muted"></p></section>
-            <section id="settings" class="panel rounded-xl p-4"><h2 class="mb-3 flex items-center gap-2 font-bold"><span class="text-xl text-cyan-300">⚙</span>Account settings</h2><form id="settings-form" class="grid gap-2 md:grid-cols-2"><div class="relative md:col-span-2"><span class="absolute left-3 top-2 text-lg text-cyan-300">⌕</span><input id="keywords" class="field rounded-lg py-2 pl-10 pr-3 text-sm" placeholder="Search keywords, comma separated"></div><label class="eyebrow">Follower limit<input id="max-followers" type="number" min="1" class="field mt-1 rounded-lg px-3 py-2 text-sm"></label><label class="eyebrow">Follow limit (per day)<input id="daily-cap" type="number" min="0" class="field mt-1 rounded-lg px-3 py-2 text-sm"></label><label class="eyebrow">Follow delay (seconds)<input id="delay-min" type="number" min="1" class="field mt-1 rounded-lg px-3 py-2 text-sm"></label><label class="eyebrow">Maximum delay (seconds)<input id="delay-max" type="number" min="1" class="field mt-1 rounded-lg px-3 py-2 text-sm"></label><label class="flex items-center gap-2 text-sm text-blue-100 md:col-span-2"><input id="dry-run" type="checkbox" class="h-4 w-4 accent-cyan-400"> Dry run (recommended)</label><button class="save rounded-lg px-4 py-2 text-sm font-bold md:col-span-2">▣ &nbsp;Save settings</button></form></section>
+            <section id="post-discovery" class="panel rounded-xl p-4"><h2 class="mb-2 flex items-center gap-2 font-bold"><span class="text-xl text-cyan-300">↗</span>Discover from one post</h2><p class="mb-3 text-xs muted">Use one source at a time. This accepts only a Bluesky post URL, temporarily pauses tag discovery, saves matching likers for review, then resumes tag discovery. Discovery never follows accounts.</p><form id="post-import-form" class="flex flex-col gap-2 sm:flex-row"><input id="post-url" required type="url" pattern="https://bsky\.app/profile/[^/]+/post/[^/?#]+" class="field min-w-0 flex-1 rounded-lg px-3 py-2 text-sm" placeholder="https://bsky.app/profile/name.bsky.social/post/..."><button class="control start rounded-lg px-4 py-2 text-sm font-bold">Discover post likers</button></form><p id="post-import-message" class="mt-2 min-h-4 text-xs muted"></p></section>
+            <section id="settings" class="panel rounded-xl p-4"><h2 class="mb-3 flex items-center gap-2 font-bold"><span class="text-xl text-cyan-300">⚙</span>Account settings</h2><form id="settings-form" class="grid gap-2 md:grid-cols-2"><label class="eyebrow md:col-span-2" for="keywords">Search keywords<div class="relative mt-1"><span class="absolute left-3 top-2 text-lg text-cyan-300">⌕</span><input id="keywords" class="field rounded-lg py-2 pl-10 pr-3 text-sm" placeholder="Add keywords, separated by commas"></div></label><div id="keyword-chip-list" class="keyword-chips md:col-span-2" aria-label="Configured keyword filters"><span class="muted text-xs">No keywords configured.</span></div><label class="eyebrow" for="max-followers">Follower limit<input id="max-followers" type="number" min="1" class="field mt-1 rounded-lg px-3 py-2 text-sm"></label><label class="eyebrow" for="daily-cap">Daily follow limit per account<input id="daily-cap" type="number" min="0" class="field mt-1 rounded-lg px-3 py-2 text-sm"></label><button class="save rounded-lg px-4 py-2 text-sm font-bold md:col-span-2">▣ &nbsp;Save settings</button></form></section>
             <section id="logs-panel" class="panel rounded-xl p-4"><div class="mb-2 flex items-center justify-between"><h2 class="flex items-center gap-2 font-bold"><span class="text-xl text-cyan-300">▤</span>Recent logs</h2><a id="export" class="cursor-pointer text-sm font-semibold text-cyan-300 hover:text-white">Export CSV ↓</a></div><pre id="logs" class="logs max-h-48 overflow-auto rounded-lg border border-blue-900/60 p-3 text-[11px] leading-4"></pre><h3 class="mb-2 mt-4 text-sm font-bold text-cyan-200">Account audit history</h3><pre id="audit-events" class="logs max-h-48 overflow-auto rounded-lg border border-blue-900/60 p-3 text-[11px] leading-4"></pre></section>
           </section>
         </div>
       </main>
     </div>
     <footer class="footer flex flex-wrap items-center justify-between px-5 text-xs muted"><div class="flex items-center gap-3"><span class="font-semibold text-slate-300">VroidStudio Signal Engine</span><span class="hidden border-l border-white/10 pl-3 sm:inline">Team workspace</span></div><div class="flex items-center gap-4"><span class="hidden sm:inline">Account-isolated workers</span><span>Encrypted credentials</span></div></footer>
+    <nav class="mobile-bottom-nav" aria-label="Primary navigation">
+      <a class="mobile-nav-item" href="#overview" data-page-nav="overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10 8.5-7 8.5 7"></path><path d="M5.5 9v11h13V9M9.5 20v-6h5v6"></path></svg><span>Home</span></a>
+      <a class="mobile-nav-item" href="#accounts" data-page-nav="accounts"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.8 20v-1.5a6.2 6.2 0 0 1 12.4 0V20zM16 5.2a3.5 3.5 0 0 1 0 6.7M17.3 14.2a5.8 5.8 0 0 1 3.9 5.5"></path></svg><span>Accounts</span></a>
+      <a class="mobile-nav-item" href="#discovery" data-page-nav="discovery"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 5 5M8.5 12.5l2-4 4 2-2 4z"></path></svg><span>Discover</span></a>
+      <a class="mobile-nav-item" href="#inbox" data-page-nav="inbox"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="m4 7 8 6 8-6M3.5 15h4l1.5 2h6l1.5-2h4"></path></svg><span>Inbox</span><span id="inbox-mobile-count" class="mobile-menu-count hidden"></span></a>
+      <button id="mobile-more-control" class="mobile-nav-item" type="button" aria-controls="mobile-more-menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></svg><span>More</span></button>
+    </nav>
+    <nav id="mobile-more-menu" class="mobile-more-menu hidden" aria-label="More navigation" aria-hidden="true">
+      <a id="mobile-notifications-nav" class="mobile-more-item" href="#notifications" data-page-nav="notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-2.5 7-2.5 9h17C20.5 16 18 16 18 9ZM10 21h4"></path></svg><span>Notifications</span><span id="notifications-mobile-count" class="mobile-menu-count hidden"></span></a>
+      <a class="mobile-more-item" href="#followbacks" data-page-nav="followbacks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M12 5l7 7-7 7"></path><path d="M4 5v14"></path></svg><span>Followbacks</span></a>
+      <a class="mobile-more-item" href="#accounts" data-section-nav="accounts" data-section-page="accounts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 4.8-3 8-7 10-4-2-7-5.2-7-10V6z"></path><path d="m9 12 2 2 4-4"></path></svg><span>Safety & account health</span></a>
+      <button class="mobile-more-item text-left" type="button" onclick="document.getElementById('logout').click()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"></path></svg><span>Log out</span></button>
+    </nav>
     <div id="toast" role="status" aria-live="polite" class="toast panel fixed bottom-6 right-6 z-50 max-w-sm rounded-lg border px-4 py-3 text-sm shadow-2xl"></div>
   </div>
   <script>
@@ -484,12 +619,12 @@
     let inboxLoading = false;
     let inboxLoaded = false;
     let globalEmergencyActive = false;
-    let followedAccounts = [];
-    let followedAccountsPage = 1;
+    let suggestedAccounts = [];
+    let suggestedAccountsPage = 1;
     let overviewWorkerLogs = [];
     let overviewWorkerHandle = '';
     let overviewNotifications = [];
-    const FOLLOWED_ACCOUNTS_PER_PAGE = 20;
+    const SUGGESTED_ACCOUNTS_PER_PAGE = 20;
     async function api(path, options = {}) {
       const headers = options.body instanceof FormData ? {} : { 'Content-Type': 'application/json' };
       const response = await fetch(path, { headers, ...options });
@@ -506,17 +641,57 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.remove('visible'), 3500);
     }
+    function setMobileMoreMenu(open) {
+      const menu = document.getElementById('mobile-more-menu');
+      const isOpen = Boolean(open);
+      menu.classList.toggle('hidden', !isOpen);
+      menu.setAttribute('aria-hidden', String(!isOpen));
+      document.getElementById('mobile-menu-toggle').setAttribute('aria-expanded', String(isOpen));
+      document.getElementById('mobile-menu-toggle').setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+      document.getElementById('mobile-more-control').setAttribute('aria-expanded', String(isOpen));
+    }
+    function toggleMobileMoreMenu() {
+      const menu = document.getElementById('mobile-more-menu');
+      setMobileMoreMenu(menu.classList.contains('hidden'));
+    }
+    document.getElementById('mobile-menu-toggle').addEventListener('click', toggleMobileMoreMenu);
+    document.getElementById('mobile-more-control').addEventListener('click', toggleMobileMoreMenu);
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 800) setMobileMoreMenu(false);
+    });
+    function renderKeywordChips() {
+      const input = document.getElementById('keywords');
+      const container = document.getElementById('keyword-chip-list');
+      const keywords = [...new Set(input.value.split(',').map(item => item.trim()).filter(Boolean))];
+      container.replaceChildren();
+      if (!keywords.length) {
+        const empty = document.createElement('span');
+        empty.className = 'muted text-xs';
+        empty.textContent = 'No keywords configured.';
+        container.appendChild(empty);
+        return;
+      }
+      for (const keyword of keywords) {
+        const chip = document.createElement('span');
+        chip.className = 'keyword-chip';
+        chip.textContent = keyword;
+        container.appendChild(chip);
+      }
+    }
+    document.getElementById('keywords').addEventListener('input', renderKeywordChips);
     const pageDetails = {
       overview: ['Command center', 'A snapshot of connected accounts, worker state, and recorded activity.'],
       accounts: ['Accounts', 'Manage connected accounts and inspect observed health signals.'],
       inbox: ['Unified inbox', 'Manage conversations across your connected accounts.'],
       notifications: ['Notifications', 'Review activity from your connected accounts.'],
+      followbacks: ['Followbacks', 'Review recent followers and choose whether to follow back or start a chat.'],
       discovery: ['Discovery & settings', 'Configure keyword discovery and account-specific worker settings.'],
     };
     function setActivePage(page, updateHistory = true, refreshDetails = true) {
       if (!Object.prototype.hasOwnProperty.call(pageDetails, page)) page = 'overview';
       const previousPage = activePage;
       activePage = page;
+      setMobileMoreMenu(false);
       document.querySelectorAll('[data-page-view]').forEach(section => {
         const pageMatches = section.dataset.pageView === page;
         const accountRequired = section.id === 'account-view' && !selected;
@@ -536,6 +711,8 @@
       document.getElementById('page-description').textContent = pageDetails[page][1];
       if (updateHistory && location.hash !== `#${page}`) history.pushState({ page }, '', `#${page}`);
       if (page === 'inbox' && !inboxLoaded && !inboxLoading) void loadInbox();
+      if (page === 'notifications' && page !== previousPage) loadNotifications().catch(error => showToast(`Could not load notifications: ${error.message}`, 'error'));
+      if (page === 'followbacks' && page !== previousPage) loadNotifications().catch(error => showToast(`Could not load followbacks: ${error.message}`, 'error'));
       if (refreshDetails && selected && page !== previousPage && ['accounts', 'discovery'].includes(page)) {
         refresh().catch(error => showToast(`Could not load account details: ${error.message}`, 'error'));
       }
@@ -555,6 +732,12 @@
         requestAnimationFrame(() => section.scrollIntoView({ behavior: 'smooth', block: 'start' }));
       });
     });
+    document.getElementById('mobile-more-menu').addEventListener('click', event => {
+      if (event.target.closest('a, button')) setMobileMoreMenu(false);
+    });
+    document.addEventListener('click', event => {
+      if (!event.target.closest('#mobile-more-menu, #mobile-menu-toggle, #mobile-more-control')) setMobileMoreMenu(false);
+    });
     window.addEventListener('popstate', () => setActivePage(location.hash.slice(1), false));
     const workspaceSearch = document.getElementById('workspace-search');
     const workspaceSearchResults = document.getElementById('workspace-search-results');
@@ -573,7 +756,6 @@
       const matches = [
         ...accountSnapshot.filter(item => String(item.handle).toLowerCase().includes(query)).map(item => ({ id: item.id, label: `@${item.handle}`, detail: 'Connected account', type: 'account' })),
         ...searchablePages.filter(item => `${item.label} ${item.detail}`.toLowerCase().includes(query)),
-        ...( 'followback'.includes(query) || 'followbacks'.includes(query) ? [{ id: 'overview-followbacks', label: 'Followbacks', detail: 'Overview section', type: 'section' }] : []),
       ].slice(0, 8);
       if (!matches.length) {
         const empty = document.createElement('p');
@@ -595,10 +777,7 @@
           closeWorkspaceSearch();
           workspaceSearch.value = '';
           if (match.type === 'account') selectAccount(match.id, 'discovery');
-          else if (match.type === 'section') {
-            setActivePage('overview');
-            requestAnimationFrame(() => document.getElementById('overview-followbacks').scrollIntoView({ behavior: 'smooth', block: 'start' }));
-          } else setActivePage(match.id);
+          else setActivePage(match.id);
         });
         workspaceSearchResults.appendChild(button);
       }
@@ -617,6 +796,7 @@
       if (!event.target.closest('.workspace-search')) closeWorkspaceSearch();
     });
     document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') setMobileMoreMenu(false);
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault();
         workspaceSearch.focus();
@@ -624,10 +804,14 @@
       }
     });
     function renderOverviewFollowbacks(result) {
-      const list = document.getElementById('overview-followback-list');
-      const status = document.getElementById('overview-followback-status');
+      renderFollowbackList(result, 'overview-followback-list', 'overview-followback-status', 'overview-followback-count');
+      renderFollowbackList(result, 'followback-page-list', 'followback-page-status', 'followback-page-count');
+    }
+    function renderFollowbackList(result, listId, statusId, countId) {
+      const list = document.getElementById(listId);
+      const status = document.getElementById(statusId);
       const followers = Array.isArray(result.followbacks) ? result.followbacks : [];
-      document.getElementById('overview-followback-count').textContent = String(followers.length);
+      document.getElementById(countId).textContent = String(followers.length);
       list.replaceChildren();
       if (result.notification_errors && result.notification_errors.length) {
         status.className = 'mb-3 min-h-4 text-xs text-amber-300';
@@ -678,6 +862,8 @@
         followButton.textContent = follower.followed_back ? 'Following' : 'Follow back';
         followButton.disabled = Boolean(follower.followed_back) || !canEdit;
         followButton.dataset.editorOnly = 'true';
+        followButton.dataset.followbackAction = 'true';
+        followButton.dataset.completed = String(Boolean(follower.followed_back));
         followButton.onclick = () => followBackFollower(follower, followButton);
         const chatButton = document.createElement('button');
         chatButton.type = 'button';
@@ -706,6 +892,8 @@
         return;
       }
       button.textContent = 'Following';
+      button.dataset.completed = 'true';
+      button.disabled = true;
       showToast(result.already_following
         ? `Already following @${follower.handle} from @${follower.account_handle}.`
         : `Followed back @${follower.handle} from @${follower.account_handle}.`);
@@ -721,6 +909,9 @@
         const unreadCount = Number(result.unread_count) || 0;
         navCount.textContent = unreadCount ? String(unreadCount) : '';
         navCount.classList.toggle('hidden', !unreadCount);
+        const mobileNotificationCount = document.getElementById('notifications-mobile-count');
+        mobileNotificationCount.textContent = unreadCount ? String(unreadCount) : '';
+        mobileNotificationCount.classList.toggle('hidden', !unreadCount);
         const topCount = document.getElementById('notifications-top-count');
         topCount.textContent = unreadCount ? String(unreadCount) : '';
         topCount.classList.toggle('hidden', !unreadCount);
@@ -734,6 +925,9 @@
         const inboxCount = document.getElementById('inbox-nav-count');
         inboxCount.textContent = unreadInboxCount ? String(unreadInboxCount) : '';
         inboxCount.classList.toggle('hidden', !unreadInboxCount);
+        const mobileInboxCount = document.getElementById('inbox-mobile-count');
+        mobileInboxCount.textContent = unreadInboxCount ? String(unreadInboxCount) : '';
+        mobileInboxCount.classList.toggle('hidden', !unreadInboxCount);
         const notificationMarkup = result.notifications.map(item => `<div class="flex gap-2 rounded-lg border border-blue-900/60 bg-slate-950/30 p-2 ${item.read ? '' : 'ring-1 ring-cyan-400/30'}">${item.avatar ? `<img src="${item.avatar}" alt="" class="h-8 w-8 rounded-full object-cover">` : `<span class="grid h-8 w-8 place-items-center rounded-full bg-blue-900/60 text-cyan-300">${item.type === 'message' ? '✉' : '↗'}</span>`}<div class="min-w-0 flex-1"><p class="text-[10px] uppercase tracking-wide text-cyan-300">${item.type === 'message' ? 'Message' : item.type === 'followback' ? 'Follow-back' : item.type}</p><p class="text-xs text-cyan-100">${item.message}</p><p class="mt-1 truncate text-[10px] muted">via @${item.account_handle} · ${formatInboxTime(item.created_at)}</p>${item.type === 'followback' ? `<button type="button" class="control mt-2 rounded-md px-2 py-1 text-[10px] font-semibold" data-followback-chat data-account-id="${item.account_id}" data-member-did="${item.did}">Open chat</button>` : ''}</div></div>`).join('');
         document.getElementById('notification-page-list').innerHTML = notificationMarkup || '<p class="text-sm muted">No notifications from connected accounts yet.</p>';
         document.querySelectorAll('[data-followback-chat]').forEach(button => {
@@ -757,17 +951,25 @@
         const overviewStatus = document.getElementById('overview-followback-status');
         overviewStatus.className = 'mb-3 min-h-4 text-xs text-rose-300';
         overviewStatus.textContent = `Could not load recent followers: ${error.message}`;
+        const followbackStatus = document.getElementById('followback-page-status');
+        followbackStatus.className = 'mb-3 min-h-4 text-xs text-rose-300';
+        followbackStatus.textContent = `Could not load recent followers: ${error.message}`;
         throw error;
       }
     }
     async function markNotificationsRead() {
       await api('/api/notifications/read', { method: 'POST' });
       document.getElementById('notifications-nav-count').classList.add('hidden');
+      document.getElementById('notifications-mobile-count').classList.add('hidden');
       document.getElementById('notifications-top-count').classList.add('hidden');
       document.getElementById('inbox-nav-count').classList.add('hidden');
+      document.getElementById('inbox-mobile-count').classList.add('hidden');
       await loadNotifications();
     }
     document.getElementById('notifications-nav').onclick = async () => {
+      try { await markNotificationsRead(); } catch (error) { showToast(error.message, 'error'); }
+    };
+    document.getElementById('mobile-notifications-nav').onclick = async () => {
       try { await markNotificationsRead(); } catch (error) { showToast(error.message, 'error'); }
     };
     document.getElementById('notification-control').onclick = async () => {
@@ -775,6 +977,7 @@
       try { await markNotificationsRead(); } catch (error) { showToast(error.message, 'error'); }
     };
     document.getElementById('notifications-refresh').onclick = () => loadNotifications().catch(error => showToast(error.message, 'error'));
+    document.getElementById('followback-page-refresh').onclick = () => loadNotifications().catch(error => showToast(error.message, 'error'));
     async function startChatFromFollowback(accountId, memberDid, button) {
       button.disabled = true;
       button.textContent = 'Opening chat...';
@@ -811,24 +1014,25 @@
       document.querySelectorAll(
         '#add-account input, #add-account button, #import-accounts input, #import-accounts button, #settings-form input, #settings-form button, #post-import-form input, #post-import-form button, #inbox-composer input, #inbox-composer button, [data-editor-only]'
       ).forEach(control => {
-        control.disabled = !canEdit;
+        const alreadyFollowing = control.dataset.followbackAction === 'true' && control.dataset.completed === 'true';
+        control.disabled = !canEdit || alreadyFollowing;
       });
       if (!globalEmergencyActive) document.getElementById('emergency-control').disabled = !canEdit;
       if (selected) setControlState(document.getElementById('account-status').textContent);
     }
     setControlState('stopped');
     applyRolePermissions();
-    function renderFollowedAccounts(emptyMessage) {
-      const list = document.getElementById('followed-account-list');
-      const totalPages = Math.max(1, Math.ceil(followedAccounts.length / FOLLOWED_ACCOUNTS_PER_PAGE));
-      followedAccountsPage = Math.min(followedAccountsPage, totalPages);
-      const pageStart = (followedAccountsPage - 1) * FOLLOWED_ACCOUNTS_PER_PAGE;
-      const pageItems = followedAccounts.slice(pageStart, pageStart + FOLLOWED_ACCOUNTS_PER_PAGE);
+    function renderSuggestedAccounts(emptyMessage) {
+      const list = document.getElementById('suggested-account-list');
+      const totalPages = Math.max(1, Math.ceil(suggestedAccounts.length / SUGGESTED_ACCOUNTS_PER_PAGE));
+      suggestedAccountsPage = Math.min(suggestedAccountsPage, totalPages);
+      const pageStart = (suggestedAccountsPage - 1) * SUGGESTED_ACCOUNTS_PER_PAGE;
+      const pageItems = suggestedAccounts.slice(pageStart, pageStart + SUGGESTED_ACCOUNTS_PER_PAGE);
       list.replaceChildren();
       if (!pageItems.length) {
         const empty = document.createElement('p');
         empty.className = 'text-sm muted';
-        empty.textContent = emptyMessage || (selected ? 'This account has not followed anyone yet.' : 'Select a connected account to see the accounts it follows.');
+        empty.textContent = emptyMessage || (selected ? 'No matching profiles yet. Start discovery to get account suggestions.' : 'Select a connected account to see discovered profiles.');
         list.appendChild(empty);
       } else {
         pageItems.forEach(item => {
@@ -839,26 +1043,81 @@
           link.href = `https://bsky.app/profile/${encodeURIComponent(profile)}`;
           link.target = '_blank';
           link.rel = 'noopener noreferrer';
-          link.className = 'flex min-w-0 items-center justify-between gap-2 rounded-lg border border-blue-900/60 bg-slate-950/30 px-3 py-2 text-sm text-cyan-100 transition hover:border-cyan-400/50 hover:bg-cyan-400/5';
+          link.className = 'flex min-w-0 flex-1 items-center justify-between gap-3 text-sm text-cyan-100 transition hover:text-white';
+          const details = document.createElement('span');
+          details.className = 'min-w-0';
           const name = document.createElement('span');
-          name.className = 'truncate font-semibold';
+          name.className = 'block truncate font-semibold';
           name.textContent = `@${handle || profile}`;
+          const followers = Number(item.follower_count);
+          const match = String(item.matched_keyword || '').trim();
+          const meta = document.createElement('span');
+          meta.className = 'block truncate text-[10px] muted';
+          meta.textContent = [
+            Number.isFinite(followers) ? `${followers.toLocaleString()} followers` : '',
+            match ? `Matched: ${match}` : '',
+          ].filter(Boolean).join(' · ') || 'Discovered profile';
+          details.append(name, meta);
+          const status = document.createElement('span');
+          status.className = 'shrink-0 rounded-full border border-blue-900/60 px-2 py-1 text-[9px] font-bold uppercase tracking-wide text-cyan-200';
+          status.textContent = item.status === 'followed'
+            ? 'Following'
+            : item.status === 'discovered'
+              ? 'Suggestion'
+              : String(item.status || 'discovered').replace(/_/g, ' ');
           const open = document.createElement('span');
           open.className = 'shrink-0 text-xs text-cyan-300';
-          open.textContent = 'Open profile ↗';
-          link.append(name, open);
-          list.appendChild(link);
+          open.textContent = 'Review ↗';
+          link.append(details, status, open);
+          const card = document.createElement('article');
+          card.className = 'flex min-w-0 flex-col gap-3 rounded-lg border border-blue-900/60 bg-slate-950/30 p-3 sm:flex-row sm:items-center';
+          const followButton = document.createElement('button');
+          const alreadyFollowing = item.status === 'followed';
+          const validDid = typeof item.did === 'string' && item.did.startsWith('did:');
+          followButton.type = 'button';
+          followButton.className = `control ${alreadyFollowing ? '' : 'start'} shrink-0 rounded-lg px-3 py-2 text-xs font-bold`;
+          followButton.textContent = alreadyFollowing ? 'Following' : 'Follow';
+          followButton.disabled = alreadyFollowing || !validDid || !canEdit || globalEmergencyActive;
+          followButton.dataset.editorOnly = 'true';
+          followButton.setAttribute('aria-label', `${alreadyFollowing ? 'Following' : 'Follow'} @${handle || profile}`);
+          followButton.onclick = () => followDiscoveredAccount(item, followButton, status);
+          card.append(link, followButton);
+          list.appendChild(card);
         });
       }
-      document.getElementById('followed-account-count').textContent = String(followedAccounts.length);
-      document.getElementById('followed-account-page').textContent = `Page ${followedAccountsPage} of ${totalPages}`;
-      document.getElementById('followed-accounts-prev').disabled = followedAccountsPage <= 1;
-      document.getElementById('followed-accounts-next').disabled = followedAccountsPage >= totalPages || !followedAccounts.length;
+      document.getElementById('suggested-account-count').textContent = String(suggestedAccounts.length);
+      document.getElementById('suggested-account-page').textContent = `Page ${suggestedAccountsPage} of ${totalPages}`;
+      document.getElementById('suggested-accounts-prev').disabled = suggestedAccountsPage <= 1;
+      document.getElementById('suggested-accounts-next').disabled = suggestedAccountsPage >= totalPages || !suggestedAccounts.length;
     }
-    function changeFollowedAccountsPage(direction) {
-      const totalPages = Math.max(1, Math.ceil(followedAccounts.length / FOLLOWED_ACCOUNTS_PER_PAGE));
-      followedAccountsPage = Math.min(Math.max(followedAccountsPage + direction, 1), totalPages);
-      renderFollowedAccounts();
+    async function followDiscoveredAccount(item, button, status) {
+      const accountId = selected;
+      const handle = String(item.handle || '').replace(/^@/, '');
+      button.disabled = true;
+      button.textContent = 'Following...';
+      try {
+        const result = await api(`/api/accounts/${accountId}/targets/${encodeURIComponent(item.did)}/follow`, { method: 'POST' });
+        item.status = 'followed';
+        status.textContent = 'Following';
+        status.className = 'shrink-0 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-1 text-[9px] font-bold uppercase tracking-wide text-emerald-200';
+        button.className = 'control shrink-0 rounded-lg px-3 py-2 text-xs font-bold';
+        button.textContent = 'Following';
+        button.setAttribute('aria-label', `Following @${handle || 'profile'}`);
+        button.disabled = true;
+        showToast(result.already_following
+          ? `Already following @${handle} from this account.`
+          : `Followed @${handle}.`);
+        loadAccounts().catch(error => showToast(`Follow succeeded, but account totals could not refresh: ${error.message}`, 'error'));
+      } catch (error) {
+        button.textContent = 'Follow';
+        button.disabled = !canEdit || globalEmergencyActive;
+        showToast(error.message, 'error');
+      }
+    }
+    function changeSuggestedAccountsPage(direction) {
+      const totalPages = Math.max(1, Math.ceil(suggestedAccounts.length / SUGGESTED_ACCOUNTS_PER_PAGE));
+      suggestedAccountsPage = Math.min(Math.max(suggestedAccountsPage + direction, 1), totalPages);
+      renderSuggestedAccounts();
     }
     function renderSystemSummary(accounts = accountSnapshot) {
       const runningCount = accounts.filter(item => item.status === 'running').length;
@@ -907,7 +1166,6 @@
       const running = accounts.filter(item => item.status === 'running').length;
       const targets = accounts.reduce((sum, item) => sum + (Number(item.target_counts?.total) || 0), 0);
       const follows = accounts.reduce((sum, item) => sum + (Number(item.follows_today) || 0), 0);
-      const dryRun = accounts.filter(item => item.dry_run === true).length;
       const status = document.getElementById('status');
       status.textContent = total ? `${running} / ${total}` : '—';
       status.className = `metric-value status-pill ${running ? 'status-running' : 'status-stopped'}`;
@@ -915,9 +1173,9 @@
       document.getElementById('targets-count').textContent = total ? targets.toLocaleString() : '—';
       document.getElementById('follows').textContent = total ? follows.toLocaleString() : '—';
       const mode = document.getElementById('mode');
-      mode.textContent = total ? `${dryRun} / ${total}` : '—';
-      mode.className = `mode-pill ${dryRun ? 'dry-run' : 'pending'}`;
-      mode.title = `${dryRun} of ${total} connected accounts configured for dry run`;
+      mode.textContent = total ? 'Read-only' : '—';
+      mode.className = `mode-pill ${total ? 'read-only' : 'pending'}`;
+      mode.title = 'Discovery stores matches for review; it does not follow accounts';
     }
     function renderOverviewAccounts(accounts) {
       const grid = document.getElementById('overview-account-grid');
@@ -963,7 +1221,7 @@
         handle.onclick = () => selectAccount(item.id, 'overview');
         const sublabel = document.createElement('span');
         sublabel.className = 'mt-1 block text-[10px] uppercase tracking-wider muted';
-        sublabel.textContent = item.dry_run === true ? 'Dry run' : item.dry_run === false ? 'Live mode' : 'Mode unavailable';
+        sublabel.textContent = 'Read-only discovery';
         accountDetails.append(handle, sublabel);
         identity.append(avatarBox, accountDetails);
 
@@ -985,7 +1243,7 @@
         usage.className = 'mt-1 flex items-center justify-between gap-2 text-[10px] muted';
         const usageLabel = document.createElement('span');
         const targetCount = Number(item.target_counts?.total) || 0;
-        usageLabel.textContent = `${targetCount.toLocaleString()} matched targets`;
+        usageLabel.textContent = `${targetCount.toLocaleString()} profiles discovered`;
         const followsToday = Number(item.follows_today) || 0;
         const cap = item.daily_follow_cap;
         const usageCount = document.createElement('span');
@@ -1212,22 +1470,37 @@
 
         const selectButton = document.createElement('button');
         selectButton.type = 'button';
-        selectButton.className = 'min-w-0 flex-1 p-1 text-left';
-        selectButton.onclick = () => selectAccount(item.id);
+        selectButton.className = 'flex min-w-0 flex-1 items-center gap-3 p-1 text-left';
+        selectButton.onclick = () => selectAccount(item.id, activePage === 'accounts' ? 'accounts' : 'discovery');
+        const avatarBox = document.createElement('span');
+        avatarBox.className = 'account-card-avatar';
+        avatarBox.dataset.accountId = String(item.id);
+        const avatarFallback = document.createElement('span');
+        avatarFallback.className = 'account-card-avatar-fallback';
+        avatarFallback.dataset.avatarFallback = 'true';
+        avatarFallback.textContent = String(item.handle || '@').slice(0, 1).toUpperCase();
+        const avatar = document.createElement('img');
+        avatar.className = 'hidden';
+        avatar.alt = '';
+        avatar.loading = 'lazy';
+        avatarBox.append(avatarFallback, avatar);
+        const accountDetails = document.createElement('span');
+        accountDetails.className = 'min-w-0 flex-1';
         const handle = document.createElement('span');
         handle.className = 'block truncate font-semibold text-cyan-100';
         handle.textContent = `@${item.handle}`;
         const status = document.createElement('span');
         status.className = `${statusClass(item.status)} mt-1 inline-flex rounded-full px-2 py-0.5 text-[10px] uppercase tracking-wider`;
         status.textContent = item.status;
-        selectButton.append(handle, status);
+        accountDetails.append(handle, status);
         if (item.last_error) {
           const error = document.createElement('span');
           error.className = 'mt-1 block truncate text-[10px] text-rose-300';
           error.title = item.last_error;
           error.textContent = item.last_error;
-          selectButton.appendChild(error);
+          accountDetails.appendChild(error);
         }
+        selectButton.append(avatarBox, accountDetails);
         const accountHeader = document.createElement('div');
         accountHeader.className = 'flex min-w-0 items-start gap-2';
         accountHeader.appendChild(selectButton);
@@ -1251,7 +1524,7 @@
         const usageLabel = document.createElement('div');
         usageLabel.className = 'mb-1 flex items-center justify-between gap-2 text-[10px] muted';
         const usageText = document.createElement('span');
-        usageText.textContent = 'Configured daily follows';
+        usageText.textContent = 'Follow actions today';
         const usageCount = document.createElement('span');
         usageCount.textContent = dailyCap === null || dailyCap === undefined ? `${followsToday} · cap unavailable` : `${followsToday} / ${dailyCap}`;
         usageLabel.append(usageText, usageCount);
@@ -1259,7 +1532,7 @@
         const meter = document.createElement('div');
         meter.className = 'health-track';
         meter.setAttribute('role', 'progressbar');
-        meter.setAttribute('aria-label', `Configured daily follows for @${item.handle}`);
+        meter.setAttribute('aria-label', `Daily follow action usage for @${item.handle}`);
         meter.setAttribute('aria-valuemin', '0');
         meter.setAttribute('aria-valuemax', String(Math.max(1, Number(dailyCap) || 0)));
         meter.setAttribute('aria-valuenow', String(Math.min(followsToday, Math.max(1, Number(dailyCap) || 0))));
@@ -1286,6 +1559,7 @@
         accountHeader.appendChild(removeButton);
         row.append(accountHeader, health);
         list.appendChild(row);
+        observeOverviewAvatar(avatarBox);
       });
       const selector = document.getElementById('inbox-account');
       const current = selector.value;
@@ -1298,9 +1572,9 @@
       void loadAccountAvatar(id);
       const account = accountSnapshot.find(item => Number(item.id) === Number(id));
       if (account) renderSelectedAccountSummary(account);
-      followedAccounts = [];
-      followedAccountsPage = 1;
-      renderFollowedAccounts('Loading followed accounts...');
+      suggestedAccounts = [];
+      suggestedAccountsPage = 1;
+      renderSuggestedAccounts('Loading discovered profiles...');
       renderOverviewAccounts(accountSnapshot);
       document.querySelectorAll('.account-row').forEach(row => {
         row.classList.toggle('selected', Number(row.dataset.accountId) === Number(id));
@@ -1312,7 +1586,7 @@
         await refresh();
       } catch (error) {
         if (selected !== id) return;
-        renderFollowedAccounts('Could not load followed accounts.');
+        renderSuggestedAccounts('Could not load discovered profiles.');
         document.getElementById('warning').textContent = error.message;
         document.getElementById('warning').classList.remove('hidden');
         showToast(`Could not load this account: ${error.message}`, 'error');
@@ -1326,8 +1600,8 @@
       document.getElementById('account-handle').textContent = '@' + data.handle;
       document.getElementById('account-status').textContent = data.status;
       document.getElementById('account-status').className = `${statusClass(data.status)} inline-flex rounded-full px-3 py-1`;
-      followedAccounts = Array.isArray(data.targets) ? data.targets.filter(item => item.status === 'followed') : [];
-      renderFollowedAccounts();
+      suggestedAccounts = Array.isArray(data.targets) ? data.targets : [];
+      renderSuggestedAccounts();
       renderOverviewActivity(data.logs, data.handle);
       document.getElementById('warning').textContent = data.last_error || '';
       document.getElementById('warning').classList.toggle('hidden', !data.last_error);
@@ -1337,11 +1611,9 @@
       const auditEvents = Array.isArray(data.audit_events) ? data.audit_events : [];
       document.getElementById('audit-events').textContent = auditEvents.map(item => `${item.created_at} [${item.severity}] ${item.event_type}${item.category ? ` ${item.category}` : ''}${item.http_status ? ` HTTP ${item.http_status}` : ''}${item.code ? ` (${item.code})` : ''}${item.retry_after ? ` Retry-After ${item.retry_after}` : ''} ${item.message}`).join('\n') || 'No recorded account events.';
       document.getElementById('keywords').value = data.keywords.join(', ');
+      renderKeywordChips();
       document.getElementById('max-followers').value = data.max_followers;
       document.getElementById('daily-cap').value = data.max_follows_per_day;
-      document.getElementById('delay-min').value = data.follow_delay_min_seconds;
-      document.getElementById('delay-max').value = data.follow_delay_max_seconds;
-      document.getElementById('dry-run').checked = data.dry_run;
       setControlState(data.status);
     }
     async function control(action) {
@@ -1364,9 +1636,9 @@
           selected = null;
           resetAccountAvatar();
           accountAvatarRequests.delete(id);
-          followedAccounts = [];
-          followedAccountsPage = 1;
-          renderFollowedAccounts();
+          suggestedAccounts = [];
+          suggestedAccountsPage = 1;
+          renderSuggestedAccounts();
           overviewWorkerLogs = [];
           overviewWorkerHandle = '';
           document.getElementById('account-handle').textContent = '@Select an account';
@@ -1549,7 +1821,7 @@
     document.getElementById('settings-form').onsubmit = async event => {
       event.preventDefault();
       if (!selected) return;
-      try { await api(`/api/accounts/${selected}/settings`, { method: 'POST', body: JSON.stringify({ keywords: document.getElementById('keywords').value.split(',').map(item => item.trim()).filter(Boolean), max_followers: Number(document.getElementById('max-followers').value), dry_run: document.getElementById('dry-run').checked, max_follows_per_day: Number(document.getElementById('daily-cap').value), follow_delay_min_seconds: Number(document.getElementById('delay-min').value), follow_delay_max_seconds: Number(document.getElementById('delay-max').value) }) }); await refresh(); showToast('Account settings saved.'); }
+      try { await api(`/api/accounts/${selected}/settings`, { method: 'POST', body: JSON.stringify({ keywords: document.getElementById('keywords').value.split(',').map(item => item.trim()).filter(Boolean), max_followers: Number(document.getElementById('max-followers').value), max_follows_per_day: Number(document.getElementById('daily-cap').value) }) }); await refresh(); showToast('Account settings saved.'); }
       catch (error) { showToast(error.message, 'error'); }
     };
     document.getElementById('logout').onclick = async () => {
@@ -1652,7 +1924,7 @@
       if (document.visibilityState === 'visible' && activePage === 'inbox') loadInbox(true).catch(error => showToast(`Could not refresh the inbox: ${error.message}`, 'error'));
     }, 45000);
     setInterval(() => {
-      if (document.visibilityState === 'visible' && ['overview', 'notifications'].includes(activePage)) loadNotifications().catch(error => {
+      if (document.visibilityState === 'visible' && ['overview', 'notifications', 'followbacks'].includes(activePage)) loadNotifications().catch(error => {
         if (activePage === 'notifications') showToast(`Could not refresh notifications: ${error.message}`, 'error');
       });
     }, 60000);

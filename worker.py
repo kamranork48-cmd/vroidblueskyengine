@@ -1,6 +1,5 @@
 import asyncio
 import logging
-import random
 import re
 from collections.abc import Callable
 
@@ -9,9 +8,6 @@ from bsky_client import BlueSkyClient, Profile
 from config import Settings
 from database import (
     BlueskyAccount,
-    count_follows_today,
-    mark_failed,
-    mark_followed,
     save_discovered_user,
     target_exists,
     update_account_status,
@@ -205,15 +201,6 @@ class BotWorker:
         if is_global_emergency_stop_active(self.session_factory):
             self._stop_event.set()
             return
-        with self.session_factory() as session:
-            if count_follows_today(session, self.account_id) >= self.settings.max_follows_per_day:
-                self.log("Daily follow cap reached; scan paused")
-                try:
-                    await asyncio.wait_for(self._stop_event.wait(), timeout=60)
-                except asyncio.TimeoutError:
-                    pass
-                return
-
         for keyword in self.settings.search_keywords:
             if self._stop_event.is_set():
                 return
@@ -297,8 +284,7 @@ class BotWorker:
                     follower_count=profile.followers_count,
                     matched_keyword=keyword,
                 )
-            self.log(f"Matched @{profile.handle} ({profile.followers_count} followers)")
-            await self._follow_if_allowed(profile)
+            self.log(f"Discovered @{profile.handle} ({profile.followers_count} followers); no follow action taken")
             return True
         except Exception as exc:
             self._handle_api_error(exc, "profile lookup")
@@ -332,39 +318,3 @@ class BotWorker:
     def _contains_relevant_term(text: str) -> bool:
         normalized = text.casefold()
         return any(re.search(rf"\b{re.escape(term)}\b", normalized) for term in RELEVANT_TERMS)
-
-    async def _follow_if_allowed(self, profile: Profile) -> None:
-        if is_global_emergency_stop_active(self.session_factory):
-            self._stop_event.set()
-            return
-        with self.session_factory() as session:
-            if count_follows_today(session, self.account_id) >= self.settings.max_follows_per_day:
-                self.log("Daily follow cap reached; leaving matched profile discovered")
-                return
-        if self.settings.dry_run:
-            self.log(f"DRY RUN: would follow @{profile.handle}")
-            return
-        if is_global_emergency_stop_active(self.session_factory):
-            self._stop_event.set()
-            return
-        try:
-            record_uri = await asyncio.to_thread(self.client.follow, profile.did)
-            with self.session_factory() as session:
-                mark_followed(session, profile.did, self.account_id)
-            record_audit_event(
-                self.session_factory,
-                "follow_completed",
-                f"Followed @{profile.handle}",
-                account_id=self.account_id,
-                account_handle=self.client.handle,
-                code="follow",
-            )
-            self.log(f"Followed @{profile.handle} ({record_uri})")
-            delay = random.randint(self.settings.follow_delay_min_seconds, self.settings.follow_delay_max_seconds)
-            self.log(f"Waiting {delay}s before the next follow")
-            await asyncio.sleep(delay)
-        except Exception as exc:
-            with self.session_factory() as session:
-                mark_failed(session, profile.did, "follow_failed", self.account_id)
-            self._handle_api_error(exc, "follow")
-            self.log(f"Follow failed for @{profile.handle}: {exc}", logging.ERROR)

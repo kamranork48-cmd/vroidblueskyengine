@@ -5,12 +5,14 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import AsyncMock, Mock
 
 from sqlalchemy import create_engine, inspect, select
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
 from config import Settings
+from bsky_client import Profile
 from database import (
     AuditEvent,
     Base,
@@ -152,6 +154,55 @@ class SafetyTests(unittest.TestCase):
 
         self.assertFalse(asyncio.run(worker.start()))
         self.assertEqual(worker.status, "stopped")
+
+    def test_worker_discovers_match_without_following(self) -> None:
+        with self.session_factory() as session:
+            user = User(username="discovery-test", password_hash="unused")
+            session.add(user)
+            session.flush()
+            account = BlueskyAccount(
+                handle="discovery-test.bsky.social",
+                encrypted_app_password="unused",
+                created_by_user_id=user.id,
+            )
+            session.add(account)
+            session.commit()
+            account_id = account.id
+
+        profile = Profile(
+            handle="matched.bsky.social",
+            did="did:plc:matched",
+            display_name="Matched profile",
+            bio="VTuber",
+            followers_count=100,
+        )
+        client = SimpleNamespace(
+            handle="discovery-test.bsky.social",
+            get_profile=Mock(return_value=profile),
+            follow=Mock(),
+        )
+        worker = BotWorker(
+            Settings(_env_file=None),
+            self.session_factory,
+            client,
+            lambda _: None,
+            account_id,
+        )
+        worker._matches = AsyncMock(return_value=True)
+
+        matched = asyncio.run(
+            worker._inspect_actor(
+                SimpleNamespace(handle=profile.handle, did=profile.did),
+                "vtuber",
+            )
+        )
+
+        self.assertTrue(matched)
+        client.follow.assert_not_called()
+        with self.session_factory() as session:
+            target = session.scalar(select(TargetUser).where(TargetUser.did == profile.did))
+            self.assertIsNotNone(target)
+            self.assertEqual(target.status, "discovered")
 
     def test_takedown_activates_global_stop_and_marks_account(self) -> None:
         with self.session_factory() as session:

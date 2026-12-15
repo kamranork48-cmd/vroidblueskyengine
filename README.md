@@ -1,6 +1,6 @@
 # VroidStudio Signal Engine
 
-A FastAPI team dashboard and account-isolated worker system for discovering BlueSky users who engage with keyword-matched posts. Team members log in, connect multiple BlueSky accounts, and run independent workers with separate settings, targets, logs, credentials, and follow limits.
+A FastAPI team dashboard and account-isolated worker system for discovering BlueSky users who engage with keyword-matched posts. Team members log in, connect multiple BlueSky accounts, and run independent read-only discovery workers with separate settings, targets, logs, credentials, and per-account daily follow limits.
 
 ## Quick start
 
@@ -65,15 +65,16 @@ A FastAPI team dashboard and account-isolated worker system for discovering Blue
 - Admins can create team users directly from the Team management panel by assigning a username, temporary password, and role. The new user can log in immediately.
 - Use the **Join with invite** form on the login page to redeem an invite token. Tokens expire after 48 hours and can only be used once.
 - The team must always retain at least one active administrator; administrators cannot disable themselves or remove their own admin role.
-- Each connected account has its own worker, settings, target records, logs, daily cap, and dry-run state.
+- Each connected account has its own worker, settings, target records, logs, and daily follow limit.
 - Use the **Bulk import** form in Connected accounts to upload an `.xlsx` workbook with `handle` and `app_password` columns. Valid rows are encrypted and imported, duplicate handles are skipped, invalid rows are reported, and imported workers remain stopped until started manually.
 - The worker automatically detects strong professional commission signals in profile bios and recent posts. Commission artists and art services are skipped by default, while gamers, streamers, VTubers, anime fans, furry community members, and profiles that only occasionally share art remain eligible.
 - Artist filtering is configurable through `ARTIST_FILTER_ENABLED`, `EXCLUDE_COMMISSION_ARTISTS`, `ARTIST_KEYWORDS`, and `AUDIENCE_KEYWORDS`. The filter is automatic; it does not add a manual approval step.
-- Use **Discover from one post** on a selected account to paste one Bluesky post URL. If tag discovery is running, it is stopped temporarily, the post's likers are processed with the same audience and artist filtering, and tag discovery resumes afterward. The bot follows eligible profiles automatically unless dry-run mode or the daily cap prevents the follow. Post URLs and tag discovery are never processed concurrently.
+- Discovery is read-only: matching profiles are saved for review and workers never follow them. Use the **Follow** button to follow a discovered profile individually; the configured per-account daily follow limit applies. Use **Discover from one post** to paste a Bluesky post URL; if tag discovery is running, it pauses temporarily, processes likers with the same audience and artist filtering, then resumes. Post URLs and tag discovery are never processed concurrently.
+- Followbacks are separate, explicit user actions from the followback list and share the same per-account daily follow limit.
 - The **Unified inbox** synchronizes Bluesky Chat conversations for every connected account through the official `chat.bsky` XRPC APIs. Use the account selector to isolate one Bluesky identity, open a conversation to load messages, mark it read, or send a manual message from that exact account. Inbox synchronization is independent of discovery workers and never sends unsolicited messages.
 - Inbox data is stored with both the connected account ID and Bluesky conversation/message IDs, preventing cross-account mixing and duplicate messages. Chat credentials remain encrypted and are never sent to the browser.
 - If an account fails during worker startup or credential handling, it is marked `error` with the failure message. Remove it from the connected-account list to delete its encrypted credential, settings, targets, and in-memory logs.
-- Keep account follow caps conservative. A restriction or rate-limit response pauses the affected worker and requires review before resuming.
+- A restriction or rate-limit response pauses the affected worker and requires review before resuming.
 - `APP_ENCRYPTION_KEY` is required to connect accounts and must remain stable; losing it makes encrypted App Passwords unreadable.
 - SQLite is supported for local development. Use PostgreSQL for a central multi-user deployment.
 - On Railway, set `DATABASE_URL` to the Railway PostgreSQL reference and set `REQUIRE_PERSISTENT_DATABASE=true`. The application will refuse to start with disposable SQLite when this guard is enabled.

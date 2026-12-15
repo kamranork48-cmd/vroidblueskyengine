@@ -76,6 +76,7 @@ notification_sync_last_started: dict[int, float] = {}
 chat_clients: dict[int, BlueSkyClient] = {}
 followback_task: asyncio.Task | None = None
 account_notification_tasks: dict[int, asyncio.Task] = {}
+manual_follow_locks: dict[int, asyncio.Lock] = {}
 
 
 def ensure_master_admin() -> None:
@@ -168,10 +169,10 @@ class AccountCreate(BaseModel):
 class AccountSettingsUpdate(BaseModel):
     keywords: list[str] = Field(min_length=1)
     max_followers: int = Field(ge=1, le=10000)
-    dry_run: bool = True
-    max_follows_per_day: int = Field(default=30, ge=0, le=1000)
-    follow_delay_min_seconds: int = Field(default=60, ge=1, le=86400)
-    follow_delay_max_seconds: int = Field(default=180, ge=1, le=86400)
+    dry_run: bool | None = None
+    max_follows_per_day: int | None = Field(default=None, ge=0, le=1000)
+    follow_delay_min_seconds: int | None = Field(default=None, ge=1, le=86400)
+    follow_delay_max_seconds: int | None = Field(default=None, ge=1, le=86400)
 
 
 class PostImport(BaseModel):
@@ -1194,6 +1195,93 @@ async def followback_follower(request: Request, account_id: int, member_did: str
     return {"followed": True, "already_following": profile.viewer_following}
 
 
+@app.post("/api/accounts/{account_id}/targets/{target_did}/follow")
+async def follow_discovered_target(request: Request, account_id: int, target_did: str):
+    user = require_editor(request)
+    require_account(request, account_id)
+    if is_global_emergency_stop_active(session_factory):
+        raise HTTPException(423, "Global emergency stop is active; an administrator must review and clear it")
+    if not target_did.startswith("did:") or len(target_did) > 255:
+        raise HTTPException(400, "A valid Bluesky DID is required")
+
+    lock = manual_follow_locks.setdefault(account_id, asyncio.Lock())
+    async with lock:
+        if is_global_emergency_stop_active(session_factory):
+            raise HTTPException(423, "Global emergency stop is active; an administrator must review and clear it")
+        with session_factory() as session:
+            target = session.scalar(
+                select(TargetUser).where(
+                    TargetUser.account_id == account_id,
+                    TargetUser.did == target_did,
+                )
+            )
+            if target is None:
+                raise HTTPException(404, "This profile is not a discovery result for this account")
+            if target.status == "followed":
+                return {"followed": True, "already_following": True}
+
+        account, client = _chat_client_for_account(account_id)
+        try:
+            profile = await asyncio.to_thread(client.get_profile, target_did)
+        except Exception as exc:
+            error_info = classify_bluesky_error(exc)
+            message = _record_inbox_sync_failure(account_id, exc, "manual follow")
+            logger.exception("Could not check follow state for target DID %s on account %s", target_did, account_id)
+            status_code = 502
+            if error_info.category == "rate_limited":
+                status_code = 429
+            elif error_info.category in {"suspended", "restricted", "authentication"}:
+                status_code = 423
+            raise HTTPException(status_code, message) from exc
+
+        if not profile.viewer_following:
+            with session_factory() as session:
+                account_settings = get_account_settings(session, account_id)
+                if account_settings is None:
+                    raise HTTPException(503, "This account's daily follow limit is unavailable")
+                if count_follows_today(session, account_id) >= account_settings.max_follows_per_day:
+                    raise HTTPException(429, "Configured daily follow limit reached; try again after it resets")
+            if is_global_emergency_stop_active(session_factory):
+                raise HTTPException(423, "Global emergency stop is active; an administrator must review and clear it")
+            try:
+                await asyncio.to_thread(client.follow, target_did)
+            except Exception as exc:
+                error_info = classify_bluesky_error(exc)
+                message = _record_inbox_sync_failure(account_id, exc, "manual follow")
+                logger.exception("Could not manually follow target DID %s for account %s", target_did, account_id)
+                status_code = 502
+                if error_info.category == "rate_limited":
+                    status_code = 429
+                elif error_info.category in {"suspended", "restricted", "authentication"}:
+                    status_code = 423
+                raise HTTPException(status_code, message) from exc
+
+        with session_factory() as session:
+            target = session.scalar(
+                select(TargetUser).where(
+                    TargetUser.account_id == account_id,
+                    TargetUser.did == target_did,
+                )
+            )
+            if target is None:
+                raise HTTPException(404, "This discovery result is no longer available")
+            target.status = "followed"
+            if not profile.viewer_following:
+                target.followed_at_timestamp = datetime.now(timezone.utc)
+            session.commit()
+
+        if not profile.viewer_following:
+            record_audit_event(
+                session_factory,
+                "discovered_target_followed",
+                "Manually followed a discovered profile",
+                account_id=account_id,
+                account_handle=account.handle,
+                actor_user_id=user.id,
+            )
+        return {"followed": True, "already_following": profile.viewer_following}
+
+
 @app.post("/api/inbox/{account_id}/start/{member_did}")
 async def start_inbox_conversation(request: Request, account_id: int, member_did: str):
     require_editor(request)
@@ -1608,6 +1696,9 @@ async def delete_account(request: Request, account_id: int):
     worker_manager.workers.pop(account_id, None)
     logs.pop(account_id, None)
     chat_clients.pop(account_id, None)
+    follow_lock = manual_follow_locks.get(account_id)
+    if follow_lock is not None and not follow_lock.locked():
+        manual_follow_locks.pop(account_id, None)
     inbox_sync_errors.pop(account_id, None)
     notification_sync_errors.pop(account_id, None)
     notification_sync_last_started.pop(account_id, None)
@@ -1836,18 +1927,32 @@ async def review_account_suspension(request: Request, account_id: int, payload: 
 async def update_account_settings(request: Request, account_id: int, payload: AccountSettingsUpdate):
     require_editor(request)
     account = require_account(request, account_id)
-    if payload.follow_delay_max_seconds < payload.follow_delay_min_seconds:
-        raise HTTPException(400, "Maximum delay must be greater than or equal to minimum delay")
     with session_factory() as session:
         account_settings = get_account_settings(session, account_id)
         if account_settings is None:
             raise HTTPException(500, "Account settings are missing")
+        minimum_delay = (
+            payload.follow_delay_min_seconds
+            if payload.follow_delay_min_seconds is not None
+            else account_settings.follow_delay_min_seconds
+        )
+        maximum_delay = (
+            payload.follow_delay_max_seconds
+            if payload.follow_delay_max_seconds is not None
+            else account_settings.follow_delay_max_seconds
+        )
+        if maximum_delay < minimum_delay:
+            raise HTTPException(400, "Maximum delay must be greater than or equal to minimum delay")
         account_settings.search_keywords = ",".join(item.strip() for item in payload.keywords if item.strip())
         account_settings.max_followers = payload.max_followers
-        account_settings.dry_run = payload.dry_run
-        account_settings.max_follows_per_day = payload.max_follows_per_day
-        account_settings.follow_delay_min_seconds = payload.follow_delay_min_seconds
-        account_settings.follow_delay_max_seconds = payload.follow_delay_max_seconds
+        if payload.dry_run is not None:
+            account_settings.dry_run = payload.dry_run
+        if payload.max_follows_per_day is not None:
+            account_settings.max_follows_per_day = payload.max_follows_per_day
+        if payload.follow_delay_min_seconds is not None:
+            account_settings.follow_delay_min_seconds = payload.follow_delay_min_seconds
+        if payload.follow_delay_max_seconds is not None:
+            account_settings.follow_delay_max_seconds = payload.follow_delay_max_seconds
         session.commit()
     if worker_manager.get(account_id) is not None:
         await worker_manager.get(account_id).stop()

@@ -385,6 +385,209 @@
       .mobile-more-menu { right: 8px; left: 8px; }
       .toast { right: 10px !important; bottom: calc(76px + env(safe-area-inset-bottom)) !important; left: 10px !important; max-width: none !important; }
     }
+    #inbox { padding: 18px; }
+    .inbox-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .inbox-toolbar-copy { min-width: 180px; }
+    .inbox-toolbar-copy p { margin-top: 3px; color: var(--muted); font-size: 11px; }
+    .inbox-tools { display: flex; flex: 1; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+    .inbox-search-wrap { position: relative; min-width: 180px; flex: 1; max-width: 300px; }
+    .inbox-search-wrap svg { position: absolute; top: 50%; left: 11px; width: 16px; height: 16px; color: #8493b4; fill: none; stroke: currentColor; stroke-linecap: round; stroke-width: 1.8; transform: translateY(-50%); pointer-events: none; }
+    #inbox-search { height: 40px; padding-left: 35px; }
+    #inbox-account { width: auto; min-width: 150px; max-width: 220px; height: 40px; }
+    #inbox-refresh { min-height: 40px; }
+    #inbox-message:not(:empty) { margin-top: 8px; }
+    .inbox-ai-settings { margin-top: 12px; border: 1px solid var(--line-soft); border-radius: 12px; background: rgba(5, 9, 20, .34); }
+    .inbox-ai-settings summary { display: flex; min-height: 42px; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; color: #cad7f6; cursor: pointer; list-style: none; }
+    .inbox-ai-settings summary::-webkit-details-marker { display: none; }
+    .inbox-ai-settings summary::after { color: var(--muted); content: "+"; font-size: 18px; line-height: 1; }
+    .inbox-ai-settings[open] summary::after { content: "−"; }
+    .inbox-ai-settings summary span { font-size: 11px; font-weight: 700; }
+    .inbox-ai-settings > div { padding: 0 12px 10px; }
+    .inbox-workspace { height: min(760px, calc(100dvh - 235px)); min-height: 470px; grid-template-columns: minmax(270px, 330px) minmax(0, 1fr); gap: 12px; margin-top: 12px; }
+    .inbox-list-panel, .inbox-chat-panel { min-width: 0; min-height: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: rgba(4, 8, 21, .5); }
+    .inbox-list-panel { display: flex; flex-direction: column; }
+    .inbox-list-toolbar { display: flex; min-height: 48px; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--line-soft); padding: 8px 10px 8px 14px; }
+    .inbox-list-toolbar h3 { font-size: 12px; font-weight: 750; }
+    #inbox-count { color: var(--muted); font-size: 10px; font-variant-numeric: tabular-nums; }
+    #inbox-unread-filter { min-height: 30px; border: 1px solid transparent; border-radius: 8px; padding: 4px 8px; color: var(--muted); font-size: 10px; font-weight: 700; }
+    #inbox-unread-filter[aria-pressed="true"] { border-color: rgba(0, 217, 255, .24); background: rgba(0, 217, 255, .08); color: #b7f4ff; }
+    .inbox-conversation-list { flex: 1; padding: 6px; }
+    .inbox-conversation { display: flex; width: 100%; min-height: 76px; align-items: flex-start; gap: 10px; border: 1px solid transparent; border-radius: 11px; padding: 10px; color: var(--text); text-align: left; transition: background .15s ease, border-color .15s ease; }
+    .inbox-conversation:hover { background: rgba(65, 92, 154, .16); }
+    .inbox-conversation[aria-pressed="true"] { border-color: rgba(0, 217, 255, .24); background: linear-gradient(115deg, rgba(22, 139, 255, .13), rgba(133, 59, 255, .1)); }
+    .inbox-avatar { display: grid; width: 40px; height: 40px; flex: 0 0 40px; place-items: center; overflow: hidden; border: 1px solid rgba(133, 168, 235, .2); border-radius: 50%; background: rgba(36, 57, 102, .65); color: #d7e8ff; font-size: 13px; font-weight: 750; }
+    .inbox-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .inbox-conversation-copy { min-width: 0; flex: 1; }
+    .inbox-conversation-topline, .inbox-conversation-subline { display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: 8px; }
+    .inbox-conversation-name { overflow: hidden; font-size: 11px; font-weight: 750; text-overflow: ellipsis; white-space: nowrap; }
+    .inbox-conversation-time { flex: 0 0 auto; color: #8d9bb8; font-size: 9px; }
+    .inbox-conversation-handle { overflow: hidden; color: #94a4c4; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+    .inbox-conversation-preview { overflow: hidden; margin-top: 7px; color: #b5c1db; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+    .inbox-account-tag { overflow: hidden; max-width: 100px; color: #8696b9; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+    .inbox-unread-badge { display: inline-grid; min-width: 18px; height: 18px; flex: 0 0 auto; place-items: center; border-radius: 999px; background: rgba(0, 217, 255, .17); padding: 0 5px; color: #b7f4ff; font-size: 9px; font-weight: 800; }
+    .inbox-chat-panel { display: flex; flex-direction: column; }
+    .inbox-chat-header { display: flex; min-height: 68px; align-items: center; gap: 11px; border-bottom: 1px solid var(--line-soft); padding: 10px 14px; }
+    .inbox-chat-identity { min-width: 0; flex: 1; }
+    .inbox-chat-identity strong, .inbox-chat-identity span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .inbox-chat-identity strong { font-size: 12px; font-weight: 750; }
+    .inbox-chat-identity span { margin-top: 3px; color: var(--muted); font-size: 10px; }
+    .inbox-chat-via { max-width: 150px; overflow: hidden; border: 1px solid var(--line-soft); border-radius: 999px; padding: 5px 8px; color: #aebfe2; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+    .inbox-back { display: none; min-height: 38px; border: 1px solid var(--line-soft); border-radius: 10px; padding: 0 10px; color: #c6d5f4; font-size: 11px; }
+    .inbox-load-older-row { min-height: 34px; border-bottom: 1px solid var(--line-soft); padding: 3px; text-align: center; }
+    #inbox-load-older { min-height: 28px; border-radius: 8px; padding: 4px 10px; }
+    .inbox-message-list { display: flex; flex: 1; flex-direction: column; gap: 10px; padding: 16px clamp(12px, 3vw, 28px); }
+    .inbox-message { width: fit-content; max-width: min(78%, 620px); border: 1px solid transparent; border-radius: 15px; padding: 10px 12px; line-height: 1.55; overflow-wrap: anywhere; }
+    .inbox-message.incoming { align-self: flex-start; border-bottom-left-radius: 5px; border-color: rgba(91, 135, 211, .2); background: linear-gradient(145deg, rgba(18, 35, 72, .9), rgba(12, 24, 50, .92)); }
+    .inbox-message.outgoing { align-self: flex-end; margin-left: 0; border-bottom-right-radius: 5px; border-color: rgba(126, 98, 219, .28); background: linear-gradient(145deg, rgba(70, 47, 134, .62), rgba(26, 61, 120, .66)); }
+    .inbox-message time { display: block; margin-top: 5px; color: #9cabc9; font-size: 9px; }
+    .inbox-message.outgoing time { text-align: right; }
+    .inbox-empty-state { display: grid; flex: 1; place-content: center; justify-items: center; gap: 8px; padding: 24px; color: var(--muted); text-align: center; }
+    .inbox-empty-state strong { color: #d8e2fa; font-size: 13px; }
+    .inbox-empty-state p { max-width: 260px; font-size: 11px; line-height: 1.6; }
+    .inbox-composer { display: flex; align-items: flex-end; gap: 9px; border-top: 1px solid var(--line-soft); background: rgba(5, 9, 20, .55); padding: 11px 12px; }
+    #inbox-text { min-height: 42px; max-height: 132px; resize: vertical; padding: 10px 12px; line-height: 1.45; }
+    #inbox-send { min-width: 78px; min-height: 42px; }
+    .inbox-composer-hint { padding: 0 12px 8px; color: #8392b1; font-size: 9px; text-align: right; }
+    .inbox-back:focus-visible, #inbox-unread-filter:focus-visible, .inbox-conversation:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+    @media (max-width: 800px) {
+      #inbox { padding: 14px; }
+      .inbox-workspace { height: calc(100dvh - 290px); min-height: 420px; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+      .inbox-chat-panel { display: none; }
+      .inbox-workspace.conversation-open .inbox-list-panel { display: none; }
+      .inbox-workspace.conversation-open .inbox-chat-panel { display: flex; }
+      .inbox-back { display: inline-flex; align-items: center; justify-content: center; }
+      .inbox-toolbar { align-items: flex-start; }
+      .inbox-tools { justify-content: flex-start; }
+    }
+    @media (max-width: 560px) {
+      #inbox { padding: 12px; }
+      .inbox-toolbar { gap: 10px; }
+      .inbox-toolbar-copy { min-width: 100%; }
+      .inbox-tools { display: grid; width: 100%; grid-template-columns: minmax(0, 1fr) minmax(120px, .7fr) 44px; gap: 6px; }
+      .inbox-search-wrap { min-width: 0; }
+      #inbox-search { min-height: 44px; }
+      #inbox-account { min-width: 0; max-width: none; min-height: 44px; padding-right: 22px; }
+      #inbox-refresh { width: 44px; min-width: 44px; min-height: 44px; padding: 0; font-size: 0; }
+      #inbox-refresh::after { content: "↻"; font-size: 20px; }
+      .inbox-workspace { height: calc(100dvh - 295px); min-height: 380px; margin-top: 9px; }
+      .inbox-chat-header { min-height: 60px; gap: 8px; padding: 8px; }
+      .inbox-chat-via { max-width: 90px; }
+      .inbox-message { max-width: 88%; }
+      .inbox-message-list { padding: 12px 10px; }
+      .inbox-composer { gap: 6px; padding: 8px; }
+      #inbox-send { min-width: 58px; padding-right: 10px; padding-left: 10px; }
+      .inbox-composer-hint { padding-right: 10px; }
+    }
+    #inbox {
+      border: 1px solid #f3dfe7;
+      background: linear-gradient(145deg, #fff8fb, #fff 62%);
+      box-shadow: 0 16px 42px rgba(5, 8, 24, .18);
+      color: #2b2930;
+    }
+    #inbox .inbox-toolbar-copy h2 { color: #29262d; }
+    #inbox .inbox-toolbar-copy h2 span { color: #e8799a; }
+    #inbox .inbox-toolbar-copy p { color: #86818b; }
+    #inbox .inbox-tools select,
+    #inbox .inbox-tools button { border-color: #efdae3; background: #fff; color: #4b4650; }
+    #inbox #inbox-message { color: #77727d; }
+    #inbox #inbox-message.text-cyan-300 { color: #bb5c7c !important; }
+    #inbox #inbox-message.text-amber-300 { color: #9a6b22 !important; }
+    #inbox #inbox-message.text-rose-300 { color: #b94d69 !important; }
+    #inbox .inbox-ai-settings { border-color: #f0dfe5; background: rgba(255, 255, 255, .76); }
+    #inbox .inbox-ai-settings summary { color: #514a54; }
+    #inbox .inbox-ai-settings summary::after { color: #b98c9a; }
+    #inbox .inbox-ai-settings summary span:last-child,
+    #inbox .inbox-ai-settings p { color: #85808a !important; }
+    #inbox .inbox-ai-settings input { accent-color: #e8799a; }
+    #inbox .inbox-workspace { gap: 14px; }
+    #inbox .inbox-list-panel,
+    #inbox .inbox-chat-panel {
+      border-color: #f0dfe5;
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 8px 26px rgba(48, 25, 38, .06);
+    }
+    #inbox .inbox-list-toolbar { border-bottom-color: #f4edf0; }
+    #inbox .inbox-list-toolbar h3 { color: #2f2c33; font-size: 15px; }
+    #inbox #inbox-count { color: #96909a; }
+    #inbox #inbox-unread-filter {
+      border-color: #f2e7ec;
+      background: #fff;
+      color: #77717b;
+    }
+    #inbox #inbox-unread-filter[aria-pressed="true"] { border-color: #f3cbd8; background: #fff0f5; color: #be5e7d; }
+    #inbox .inbox-list-panel > .inbox-search-wrap {
+      display: block;
+      max-width: none;
+      flex: 0 0 auto;
+      margin: 10px 12px 4px;
+    }
+    #inbox .inbox-search-wrap svg { color: #99939c; }
+    #inbox #inbox-search {
+      width: 100%;
+      height: 40px;
+      border: 1px solid #f0ecef;
+      border-radius: 12px;
+      background: #f8f7f8;
+      color: #38343c;
+    }
+    #inbox #inbox-search::placeholder,
+    #inbox #inbox-search:focus { color: #96909a; }
+    #inbox .inbox-conversation-list { background: #fff; padding: 5px 8px 9px; }
+    #inbox .inbox-conversation { min-height: 76px; border-radius: 14px; color: #302d34; }
+    #inbox .inbox-conversation:hover { background: #fff7fa; }
+    #inbox .inbox-conversation[aria-pressed="true"] { border-color: #f5d9e2; background: #fff3f7; }
+    #inbox .inbox-avatar { border-color: #f0e5e9; background: #f7f1f3; color: #b85e79; }
+    #inbox .inbox-conversation-name { color: #302d34; font-size: 12px; }
+    #inbox .inbox-conversation-time,
+    #inbox .inbox-conversation-handle { color: #98929b; }
+    #inbox .inbox-conversation-preview { color: #77727b; font-size: 11px; }
+    #inbox .inbox-unread-badge { background: #fce4ec; color: #b34e70; }
+    #inbox .inbox-chat-header { border-bottom-color: #f2ebee; background: #fff; }
+    #inbox .inbox-chat-identity strong { color: #302d34; font-size: 13px; }
+    #inbox .inbox-chat-identity span { color: #88828c; }
+    #inbox .inbox-chat-via { border-color: #f3e4e9; background: #fff8fa; color: #a76b7e; }
+    #inbox .inbox-back { border-color: #f1e4e9; color: #6d6670; }
+    #inbox .inbox-load-older-row { border-bottom-color: #f5eef1; }
+    #inbox #inbox-load-older { border-color: #f2e3e9; background: #fff; color: #a35b73; }
+    #inbox .inbox-message-list { background: linear-gradient(180deg, #fff 0%, #fffafb 100%); }
+    #inbox .inbox-message { color: #39353d; font-size: 12px; }
+    #inbox .inbox-message.incoming { border-color: #eeecef; background: #f2f1f3; }
+    #inbox .inbox-message.outgoing { border-color: #f5d5e0; background: #fde7ee; }
+    #inbox .inbox-message time { color: #918a94; }
+    #inbox .inbox-empty-state { color: #827c86; }
+    #inbox .inbox-empty-state strong { color: #39353d; font-size: 14px; }
+    #inbox .inbox-empty-state p { color: #88828c; }
+    #inbox .inbox-empty-illustration {
+      display: grid;
+      width: 58px;
+      height: 58px;
+      place-items: center;
+      margin-bottom: 5px;
+      border-radius: 20px;
+      background: #fff0f5;
+      font-size: 29px;
+    }
+    #inbox .inbox-composer { border-top-color: #f2ebee; background: #fff; }
+    #inbox #inbox-text {
+      border-color: #eee9ed;
+      background: #faf9fa;
+      color: #35313a;
+    }
+    #inbox #inbox-text::placeholder { color: #a19ba4; }
+    #inbox #inbox-send { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 0; border-radius: 999px; background: #e8799a; color: #fff; }
+    #inbox #inbox-send svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+    #inbox #inbox-send:disabled { background: #e7cbd4; color: #fff; }
+    #inbox .inbox-composer-hint { color: #99929c; }
+    @media (max-width: 560px) {
+      #inbox .inbox-workspace { gap: 0; }
+      #inbox .inbox-list-panel,
+      #inbox .inbox-chat-panel { border-radius: 18px; }
+      #inbox .inbox-composer { padding: 9px; }
+      #inbox #inbox-send { width: 42px; min-width: 42px; height: 42px; padding: 0; }
+      #inbox #inbox-send span { display: none; }
+      #inbox #inbox-send svg { width: 18px; height: 18px; }
+    }
   </style>
 </head>
 <body>
@@ -546,19 +749,43 @@
             <form id="import-accounts" class="mt-4 grid gap-2 rounded-lg border border-blue-900/60 bg-slate-950/30 p-3 sm:grid-cols-[1fr_auto]"><label class="text-xs muted">Bulk import (.xlsx with <code>handle</code> and <code>app_password</code> columns)<input id="accounts-file" required type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="field mt-1 rounded-lg px-3 py-2 text-sm"></label><button class="control rounded-lg px-4 py-2 text-sm font-bold">Import accounts</button><p id="import-accounts-message" class="sm:col-span-2 min-h-4 text-xs muted">Imported workers remain stopped. Duplicate handles are skipped.</p></form>
           </section>
           <section id="inbox" data-page-view="inbox" class="panel rounded-xl p-4">
-            <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <h2 class="flex items-center gap-2 font-bold"><span class="text-xl text-cyan-300">✉</span>Unified inbox</h2>
-              <div class="flex gap-2"><input id="inbox-search" class="field rounded-lg px-3 py-2 text-xs" placeholder="Search conversations"><select id="inbox-account" class="field rounded-lg px-3 py-2 text-xs"><option value="">All accounts</option></select><button id="inbox-refresh" class="control rounded-lg px-3 py-2 text-xs font-bold">Sync</button></div>
-            </div>
-            <p id="inbox-message" class="mb-3 min-h-4 text-xs muted"></p>
-            <div class="inbox-workspace grid min-h-0 gap-3 lg:grid-cols-[minmax(260px,340px)_1fr]">
-              <div id="inbox-list" class="inbox-conversation-list space-y-1 rounded-lg border border-blue-900/60 p-2"><p class="p-3 text-sm muted">No conversations loaded.</p></div>
-              <div class="flex min-h-0 flex-col rounded-lg border border-blue-900/60">
-                <div id="inbox-header" class="border-b border-blue-900/60 p-3 text-sm muted">Select a conversation</div>
-                <div class="border-b border-blue-900/60 p-2 text-center"><button id="inbox-load-older" type="button" class="hidden text-xs text-cyan-300 hover:text-white">Load older messages</button></div>
-                <div id="inbox-messages" class="inbox-message-list flex-1 space-y-2 p-3"><p class="text-sm muted">Conversation messages will appear here.</p></div>
-                <form id="inbox-composer" class="hidden flex gap-2 border-t border-blue-900/60 p-3"><input id="inbox-text" maxlength="10000" required class="field min-w-0 flex-1 rounded-lg px-3 py-2 text-sm" placeholder="Write a message"><button class="control start rounded-lg px-4 py-2 text-sm font-bold">Send</button></form>
+            <div class="inbox-toolbar">
+              <div class="inbox-toolbar-copy"><h2 class="flex items-center gap-2 font-bold"><span class="text-xl">✉</span>Chats</h2><p>All your conversations, together.</p></div>
+              <div class="inbox-tools">
+                <select id="inbox-account" aria-label="Filter by Bluesky account" class="field rounded-lg px-3 py-2 text-xs"><option value="">All accounts</option></select>
+                <button id="inbox-refresh" type="button" class="control rounded-lg px-3 py-2 text-xs font-bold" aria-label="Sync conversations" title="Sync conversations">Sync</button>
               </div>
+            </div>
+            <p id="inbox-message" class="min-h-4 text-xs muted" role="status" aria-live="polite"></p>
+            <details class="inbox-ai-settings">
+              <summary><span>Julie’s local auto-replies</span><span id="ai-chat-summary-status" class="muted">Select an account to manage</span></summary>
+              <div>
+                <p class="text-xs muted">Julie uses your local Ollama model and replies only in existing conversations. Auto-replies are managed separately for each account.</p>
+                <label class="mt-2 inline-flex items-center gap-2 text-xs font-semibold"><input id="ai-chat-toggle" data-editor-only="true" type="checkbox" disabled class="accent-cyan-400"><span>Enable auto-replies for selected account</span></label>
+                <p id="ai-chat-status" class="mt-2 text-xs muted">Select one account to check its setting. Replies are off by default.</p>
+              </div>
+            </details>
+            <div id="inbox-workspace" class="inbox-workspace grid min-h-0">
+              <aside id="inbox-list-panel" class="inbox-list-panel">
+                <div class="inbox-list-toolbar"><div><h3>Chats</h3><span id="inbox-count">Loading…</span></div><button id="inbox-unread-filter" type="button" aria-pressed="false">Unread</button></div>
+                <label class="inbox-search-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg><input id="inbox-search" aria-label="Search conversations" class="field rounded-lg px-3 py-2 text-xs" placeholder="Search chats & messages"></label>
+                <div id="inbox-list" class="inbox-conversation-list"><div class="inbox-empty-state"><strong>Loading conversations</strong><p>Your inbox will appear here.</p></div></div>
+              </aside>
+              <section id="inbox-chat-panel" class="inbox-chat-panel" aria-label="Conversation">
+                <header id="inbox-header" class="inbox-chat-header">
+                  <button id="inbox-back" type="button" class="inbox-back" aria-label="Back to conversations">← Back</button>
+                  <span id="inbox-chat-avatar" class="inbox-avatar" aria-hidden="true">✦</span>
+                  <div class="inbox-chat-identity"><strong id="inbox-chat-name">Select a conversation</strong><span id="inbox-chat-handle">Messages will appear here</span></div>
+                  <span id="inbox-chat-via" class="inbox-chat-via hidden"></span>
+                </header>
+                <div class="inbox-load-older-row"><button id="inbox-load-older" type="button" class="hidden control text-xs font-semibold">Load older messages</button></div>
+                <div id="inbox-messages" class="inbox-message-list" aria-live="polite"><div class="inbox-empty-state"><span class="inbox-empty-illustration" aria-hidden="true">💬</span><strong>Your conversations, together</strong><p>Select a conversation to read the full thread and reply from the right account.</p></div></div>
+                <form id="inbox-composer" class="inbox-composer hidden">
+                  <textarea id="inbox-text" maxlength="10000" required rows="1" disabled class="field min-w-0 flex-1 rounded-xl text-sm" placeholder="Write a message…" aria-label="Message"></textarea>
+                  <button id="inbox-send" type="submit" class="control start rounded-xl px-4 py-2 text-sm font-bold" aria-label="Send message" disabled><span>Send</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 17 8-17 8 3-8-3-8Z"></path><path d="M7 12h14"></path></svg></button>
+                </form>
+                <p id="inbox-composer-hint" class="inbox-composer-hint hidden">Enter to send · Shift+Enter for a new line</p>
+              </section>
             </div>
           </section>
           <section id="notifications" data-page-view="notifications" class="panel rounded-xl p-4">
@@ -615,9 +842,14 @@
     let activePage = 'overview';
     let isMasterAdmin = false;
     let canEdit = false;
+    let canAdmin = false;
     let inboxConversation = null;
     let inboxLoading = false;
     let inboxLoaded = false;
+    let inboxConversations = [];
+    let inboxUnreadOnly = false;
+    let inboxLoadSequence = 0;
+    let inboxConversationLoadSequence = 0;
     let globalEmergencyActive = false;
     let suggestedAccounts = [];
     let suggestedAccountsPage = 1;
@@ -710,7 +942,12 @@
       document.getElementById('page-title').textContent = pageDetails[page][0];
       document.getElementById('page-description').textContent = pageDetails[page][1];
       if (updateHistory && location.hash !== `#${page}`) history.pushState({ page }, '', `#${page}`);
-      if (page === 'inbox' && !inboxLoaded && !inboxLoading) void loadInbox();
+      if (page === 'inbox') {
+        if (!inboxLoaded && !inboxLoading) void loadInbox();
+        loadAiChatSettings().catch(error => {
+          document.getElementById('ai-chat-status').textContent = `Could not load AI reply settings: ${error.message}`;
+        });
+      }
       if (page === 'notifications' && page !== previousPage) loadNotifications().catch(error => showToast(`Could not load notifications: ${error.message}`, 'error'));
       if (page === 'followbacks' && page !== previousPage) loadNotifications().catch(error => showToast(`Could not load followbacks: ${error.message}`, 'error'));
       if (refreshDetails && selected && page !== previousPage && ['accounts', 'discovery'].includes(page)) {
@@ -1012,7 +1249,7 @@
     }
     function applyRolePermissions() {
       document.querySelectorAll(
-        '#add-account input, #add-account button, #import-accounts input, #import-accounts button, #settings-form input, #settings-form button, #post-import-form input, #post-import-form button, #inbox-composer input, #inbox-composer button, [data-editor-only]'
+        '#add-account input, #add-account button, #import-accounts input, #import-accounts button, #settings-form input, #settings-form button, #post-import-form input, #post-import-form button, #inbox-composer input, #inbox-composer textarea, #inbox-composer button, [data-editor-only]'
       ).forEach(control => {
         const alreadyFollowing = control.dataset.followbackAction === 'true' && control.dataset.completed === 'true';
         control.disabled = !canEdit || alreadyFollowing;
@@ -1565,6 +1802,9 @@
       const current = selector.value;
       selector.replaceChildren(new Option('All accounts', ''), ...data.map(item => new Option(`@${item.handle}`, String(item.id))));
       selector.value = current;
+      if (activePage === 'inbox') loadAiChatSettings().catch(error => {
+        document.getElementById('ai-chat-status').textContent = `Could not load AI reply settings: ${error.message}`;
+      });
     }
     async function selectAccount(id, page = 'discovery') {
       selected = id;
@@ -1664,15 +1904,170 @@
       finally { button.disabled = false; }
     };
     function formatInboxTime(value) {
-      return value ? new Date(value).toLocaleString() : '';
+      if (!value) return '';
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return '';
+      const today = new Date();
+      const sameDay = date.toDateString() === today.toDateString();
+      return sameDay
+        ? date.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+        : date.toLocaleDateString([], { month: 'short', day: 'numeric' });
     }
     let inboxMessageCursor = null;
     let inboxMessagesLoading = false;
+    function setInboxEmptyState(container, title, description) {
+      const state = document.createElement('div');
+      state.className = 'inbox-empty-state';
+      const illustration = document.createElement('span');
+      illustration.className = 'inbox-empty-illustration';
+      illustration.setAttribute('aria-hidden', 'true');
+      illustration.textContent = title === 'No messages yet' ? '👋' : '💬';
+      const heading = document.createElement('strong');
+      heading.textContent = title;
+      const detail = document.createElement('p');
+      detail.textContent = description;
+      state.append(illustration, heading, detail);
+      container.replaceChildren(state);
+    }
     function renderInboxMessages(messages) {
-      return messages.map(item => `<div class="inbox-message ${item.is_from_account ? 'outgoing' : 'incoming'} rounded-xl px-3 py-2 text-sm"><p class="whitespace-pre-wrap break-words">${item.text.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</p><time class="mt-1 block text-[10px] opacity-70">${formatInboxTime(item.sent_at)}</time></div>`).join('') || '<p class="text-sm muted">No messages found.</p>';
+      const fragment = document.createDocumentFragment();
+      for (const item of messages) {
+        const bubble = document.createElement('article');
+        bubble.className = `inbox-message ${item.is_from_account ? 'outgoing' : 'incoming'}`;
+        const text = document.createElement('p');
+        text.className = 'whitespace-pre-wrap break-words';
+        text.textContent = item.text || '';
+        const time = document.createElement('time');
+        time.dateTime = item.sent_at || '';
+        time.textContent = formatInboxTime(item.sent_at);
+        time.title = item.sent_at ? new Date(item.sent_at).toLocaleString() : '';
+        bubble.append(text, time);
+        fragment.append(bubble);
+      }
+      return fragment;
+    }
+    function renderInboxConversationList() {
+      const list = document.getElementById('inbox-list');
+      const visible = inboxUnreadOnly
+        ? inboxConversations.filter(item => Number(item.unread_count) > 0)
+        : inboxConversations;
+      const unreadCount = inboxConversations.reduce((total, item) => total + (Number(item.unread_count) || 0), 0);
+      document.getElementById('inbox-count').textContent = inboxUnreadOnly
+        ? `${visible.length} unread`
+        : `${inboxConversations.length} conversations${unreadCount ? ` · ${unreadCount} unread` : ''}`;
+      const filter = document.getElementById('inbox-unread-filter');
+      filter.setAttribute('aria-pressed', String(inboxUnreadOnly));
+      filter.classList.toggle('active', inboxUnreadOnly);
+      list.replaceChildren();
+      if (!visible.length) {
+        setInboxEmptyState(list, inboxUnreadOnly ? 'All caught up' : 'No conversations found',
+          inboxUnreadOnly ? 'There are no unread conversations.' : 'Try another search or account filter.');
+        return;
+      }
+      for (const item of visible) {
+        const participant = item.participant || {};
+        const handle = participant.handle || 'Unknown user';
+        const selected = inboxConversation &&
+          String(inboxConversation.account_id) === String(item.account_id) &&
+          inboxConversation.id === item.id;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'inbox-conversation';
+        button.setAttribute('aria-pressed', String(Boolean(selected)));
+        button.setAttribute('aria-label', `${participant.display_name || handle}, ${Number(item.unread_count) || 0} unread`);
+        button.onclick = () => openInboxConversation(item.account_id, item.id);
+
+        const avatar = document.createElement('span');
+        avatar.className = 'inbox-avatar';
+        if (participant.avatar) {
+          const image = document.createElement('img');
+          image.src = participant.avatar;
+          image.alt = '';
+          image.loading = 'lazy';
+          avatar.append(image);
+        } else {
+          avatar.textContent = (participant.display_name || handle).charAt(0).toUpperCase();
+        }
+        const copy = document.createElement('span');
+        copy.className = 'inbox-conversation-copy';
+        const top = document.createElement('span');
+        top.className = 'inbox-conversation-topline';
+        const name = document.createElement('strong');
+        name.className = 'inbox-conversation-name';
+        name.textContent = participant.display_name || handle;
+        const time = document.createElement('time');
+        time.className = 'inbox-conversation-time';
+        time.dateTime = item.last_message_at || '';
+        time.textContent = formatInboxTime(item.last_message_at);
+        if (item.last_message_at) time.title = new Date(item.last_message_at).toLocaleString();
+        top.append(name, time);
+        const subline = document.createElement('span');
+        subline.className = 'inbox-conversation-subline';
+        const account = document.createElement('span');
+        account.className = 'inbox-conversation-handle';
+        account.textContent = `@${handle} · via @${item.account_handle || 'account'}`;
+        subline.append(account);
+        if (Number(item.unread_count) > 0) {
+          const badge = document.createElement('span');
+          badge.className = 'inbox-unread-badge';
+          badge.textContent = String(item.unread_count);
+          subline.append(badge);
+        }
+        const preview = document.createElement('span');
+        preview.className = 'inbox-conversation-preview';
+        preview.textContent = item.latest_message || 'No messages yet';
+        copy.append(top, subline, preview);
+        button.append(avatar, copy);
+        list.append(button);
+      }
+    }
+    function updateInboxChatHeader(item, accountHandle) {
+      const participant = item && item.participant || {};
+      const name = participant.display_name || participant.handle || 'Conversation';
+      const avatar = document.getElementById('inbox-chat-avatar');
+      avatar.replaceChildren();
+      if (participant.avatar) {
+        const image = document.createElement('img');
+        image.src = participant.avatar;
+        image.alt = '';
+        avatar.append(image);
+      } else {
+        avatar.textContent = name.charAt(0).toUpperCase();
+      }
+      document.getElementById('inbox-chat-name').textContent = name;
+      document.getElementById('inbox-chat-handle').textContent = participant.handle ? `@${participant.handle}` : 'Direct conversation';
+      const via = document.getElementById('inbox-chat-via');
+      via.textContent = accountHandle ? `via @${accountHandle}` : '';
+      via.classList.toggle('hidden', !accountHandle);
+    }
+    async function loadAiChatSettings() {
+      const selector = document.getElementById('inbox-account');
+      const toggle = document.getElementById('ai-chat-toggle');
+      const status = document.getElementById('ai-chat-status');
+      const summary = document.getElementById('ai-chat-summary-status');
+      const accountId = selector.value;
+      toggle.disabled = true;
+      if (!accountId) {
+        toggle.checked = false;
+        status.textContent = 'Select one account to manage its automatic replies. Replies are off by default.';
+        summary.textContent = 'Select an account to manage';
+        return;
+      }
+      const data = await api(`/api/accounts/${accountId}/ai-chat`);
+      if (selector.value !== accountId) return;
+      toggle.checked = Boolean(data.enabled);
+      toggle.disabled = !canAdmin;
+      summary.textContent = data.enabled ? `@${accountSnapshot.find(item => String(item.id) === accountId)?.handle || 'account'} · On` : 'Off';
+      const lastReply = data.last_reply;
+      const state = data.enabled ? 'ON' : 'OFF';
+      const stopNote = data.global_emergency_stop ? ' The global emergency stop currently blocks sends.' : '';
+      const accountBlockNote = data.account_block_reason ? ` Replies are blocked: ${data.account_block_reason}` : '';
+      const lastNote = lastReply ? ` Latest result: ${lastReply.status}${lastReply.error ? ` — ${lastReply.error}` : ''}.` : '';
+      const handle = accountSnapshot.find(item => String(item.id) === accountId)?.handle || 'this account';
+      status.textContent = `Automatic replies ${state} for @${handle}. Local model: ${data.model}.${stopNote}${accountBlockNote}${lastNote}${canAdmin ? '' : ' Ask an admin to change this setting.'}`;
     }
     async function loadInbox(silent = false) {
-      if (inboxLoading) return;
+      const sequence = ++inboxLoadSequence;
       inboxLoading = true;
       const accountId = document.getElementById('inbox-account').value;
       const search = document.getElementById('inbox-search').value.trim();
@@ -1686,46 +2081,85 @@
         if (accountId) query.set('account_id', accountId);
         if (search) query.set('search', search);
         const result = await api(`/api/inbox?${query}`);
+        if (sequence !== inboxLoadSequence) return;
         inboxLoaded = true;
+        inboxConversations = result.conversations || [];
         message.className = result.errors.length ? 'mb-3 min-h-4 text-xs text-amber-300' : 'mb-3 min-h-4 text-xs muted';
         message.textContent = result.errors.length
           ? `${result.conversations.length} conversation(s). ${result.errors.map(item => `@${item.account_handle || item.account_id}: ${item.error}`).join(' ')}`
           : result.syncing_account_ids.length
             ? `${result.conversations.length} cached conversation(s). Syncing ${result.syncing_account_ids.length} account(s) in the background...`
             : `${result.conversations.length} conversation(s)`;
-        document.getElementById('inbox-list').innerHTML = result.conversations.map(item => `<button class="w-full rounded-lg p-3 text-left hover:bg-blue-900/30 ${inboxConversation && inboxConversation.id === item.id && inboxConversation.account_id === item.account_id ? 'bg-blue-900/40' : ''}" onclick="openInboxConversation(${item.account_id}, '${item.id.replace(/'/g, "\\'")}')"><div class="flex items-center gap-2"><div class="h-9 w-9 overflow-hidden rounded-full bg-blue-900/60">${item.participant.avatar ? `<img src="${item.participant.avatar}" alt="" class="h-full w-full object-cover">` : '<span class="grid h-full place-items-center text-cyan-300">●</span>'}</div><div class="min-w-0 flex-1"><strong class="block truncate text-sm">${item.participant.display_name || item.participant.handle || 'Unknown user'}</strong><span class="block truncate text-[11px] muted">@${item.participant.handle} · via @${item.account_handle}</span></div>${item.unread_count ? `<span class="rounded-full bg-cyan-400 px-2 py-0.5 text-[10px] font-bold text-slate-950">${item.unread_count}</span>` : ''}</div><p class="mt-2 truncate text-xs muted">${item.latest_message || 'No messages'}</p><time class="mt-1 block text-[10px] muted">${formatInboxTime(item.last_message_at)}</time></button>`).join('') || '<p class="p-3 text-sm muted">No conversations found.</p>';
+        renderInboxConversationList();
         if (inboxConversation && !silent) await openInboxConversation(inboxConversation.account_id, inboxConversation.id, false);
       } catch (error) {
+        if (sequence !== inboxLoadSequence) return;
         message.className = 'mb-3 min-h-4 text-xs text-rose-300';
         message.textContent = silent ? `Background inbox refresh failed: ${error.message}` : error.message;
+        if (!inboxLoaded) setInboxEmptyState(document.getElementById('inbox-list'), 'Inbox unavailable', error.message);
       } finally {
-        inboxLoading = false;
+        if (sequence === inboxLoadSequence) inboxLoading = false;
       }
     }
     async function openInboxConversation(accountId, conversationId, markRead = true) {
+      const sequence = ++inboxConversationLoadSequence;
+      const alreadySelected = inboxConversation &&
+        String(inboxConversation.account_id) === String(accountId) &&
+        inboxConversation.id === conversationId;
+      const wasNearBottom = (() => {
+        const box = document.getElementById('inbox-messages');
+        return box.scrollHeight - box.scrollTop - box.clientHeight < 60;
+      })();
       inboxConversation = { account_id: accountId, id: conversationId };
+      document.getElementById('inbox-workspace').classList.add('conversation-open');
+      renderInboxConversationList();
       inboxMessageCursor = null;
-      document.getElementById('inbox-header').textContent = 'Loading conversation...';
+      const listItem = inboxConversations.find(item =>
+        String(item.account_id) === String(accountId) && item.id === conversationId);
+      updateInboxChatHeader(listItem, listItem?.account_handle || '');
       document.getElementById('inbox-load-older').classList.add('hidden');
+      const messagesBox = document.getElementById('inbox-messages');
+      if (!alreadySelected || !messagesBox.querySelector('.inbox-message')) {
+        setInboxEmptyState(messagesBox, 'Loading conversation', 'Fetching messages…');
+      }
+      const composer = document.getElementById('inbox-composer');
+      composer.classList.remove('hidden');
+      if (!alreadySelected) {
+        document.getElementById('inbox-text').disabled = true;
+        document.getElementById('inbox-send').disabled = true;
+      }
       try {
         const data = await api(`/api/inbox/${accountId}/${encodeURIComponent(conversationId)}/messages`);
-        document.getElementById('inbox-header').textContent = `Conversation via @${data.account_handle}`;
-        document.getElementById('inbox-messages').innerHTML = renderInboxMessages(data.messages);
+        if (sequence !== inboxConversationLoadSequence || !inboxConversation ||
+            String(inboxConversation.account_id) !== String(accountId) || inboxConversation.id !== conversationId) return;
+        updateInboxChatHeader(listItem, data.account_handle);
+        const fragment = renderInboxMessages(data.messages || []);
+        if (fragment.childNodes.length) messagesBox.replaceChildren(fragment);
+        else setInboxEmptyState(messagesBox, 'No messages yet', 'Send a message or start with a friendly hello.');
         inboxMessageCursor = data.cursor || null;
         document.getElementById('inbox-load-older').classList.toggle('hidden', !inboxMessageCursor);
-        document.getElementById('inbox-messages').scrollTop = document.getElementById('inbox-messages').scrollHeight;
-        document.getElementById('inbox-composer').classList.remove('hidden');
+        if (!wasNearBottom || !messagesBox.childElementCount) messagesBox.scrollTop = Math.max(0, messagesBox.scrollHeight - messagesBox.clientHeight);
+        const text = document.getElementById('inbox-text');
+        text.disabled = !canEdit;
+        document.getElementById('inbox-send').disabled = !canEdit;
+        document.getElementById('inbox-composer-hint').classList.toggle('hidden', !canEdit);
         if (markRead) {
           try {
             await api(`/api/inbox/${accountId}/${encodeURIComponent(conversationId)}/read`, { method: 'POST' });
+            const conversation = inboxConversations.find(item =>
+              String(item.account_id) === String(accountId) && item.id === conversationId);
+            if (conversation) conversation.unread_count = 0;
+            renderInboxConversationList();
           } catch (error) {
             showToast(`Messages loaded, but could not mark this conversation as read: ${error.message}`, 'error');
           }
         }
       } catch (error) {
-        document.getElementById('inbox-header').textContent = 'Conversation unavailable';
-        document.getElementById('inbox-messages').innerHTML = `<p class="text-sm text-rose-300">${error.message}</p>`;
-        document.getElementById('inbox-composer').classList.add('hidden');
+        if (sequence !== inboxConversationLoadSequence) return;
+        updateInboxChatHeader(null, '');
+        setInboxEmptyState(messagesBox, 'Conversation unavailable', error.message);
+        composer.classList.add('hidden');
+        document.getElementById('inbox-composer-hint').classList.add('hidden');
       }
     }
     document.getElementById('inbox-load-older').onclick = async () => {
@@ -1734,15 +2168,22 @@
       const button = document.getElementById('inbox-load-older');
       const messagesBox = document.getElementById('inbox-messages');
       const previousHeight = messagesBox.scrollHeight;
+      const conversation = { ...inboxConversation };
+      const sequence = inboxConversationLoadSequence;
       button.disabled = true;
       button.textContent = 'Loading older messages...';
+      const previousTop = messagesBox.scrollTop;
       try {
         const query = new URLSearchParams({ cursor: inboxMessageCursor });
-        const data = await api(`/api/inbox/${inboxConversation.account_id}/${encodeURIComponent(inboxConversation.id)}/messages?${query}`);
-        messagesBox.insertAdjacentHTML('afterbegin', renderInboxMessages(data.messages));
+        const data = await api(`/api/inbox/${conversation.account_id}/${encodeURIComponent(conversation.id)}/messages?${query}`);
+        if (sequence !== inboxConversationLoadSequence || !inboxConversation ||
+            inboxConversation.id !== conversation.id ||
+            String(inboxConversation.account_id) !== String(conversation.account_id)) return;
+        const fragment = renderInboxMessages(data.messages || []);
+        messagesBox.prepend(fragment);
         inboxMessageCursor = data.cursor || null;
         button.classList.toggle('hidden', !inboxMessageCursor);
-        messagesBox.scrollTop = messagesBox.scrollHeight - previousHeight;
+        messagesBox.scrollTop = previousTop + messagesBox.scrollHeight - previousHeight;
       } catch (error) {
         showToast(error.message, 'error');
       } finally {
@@ -1751,8 +2192,60 @@
         button.textContent = 'Load older messages';
       }
     };
-    document.getElementById('inbox-account').onchange = loadInbox;
+    document.getElementById('inbox-account').onchange = () => {
+      loadInbox();
+      loadAiChatSettings().catch(error => {
+        document.getElementById('ai-chat-status').textContent = `Could not load AI reply settings: ${error.message}`;
+      });
+    };
+    document.getElementById('ai-chat-toggle').onchange = async event => {
+      const toggle = event.target;
+      const accountId = document.getElementById('inbox-account').value;
+      if (!accountId) {
+        toggle.checked = false;
+        showToast('Select one account first.', 'error');
+        return;
+      }
+      const enabled = toggle.checked;
+      if (enabled && !confirm('Enable AI automatic replies for this account? It will send replies to new incoming messages in existing chats.')) {
+        toggle.checked = false;
+        return;
+      }
+      toggle.disabled = true;
+      try {
+        await api(`/api/accounts/${accountId}/ai-chat`, {
+          method: 'POST',
+          body: JSON.stringify({ enabled })
+        });
+        await loadAiChatSettings();
+        showToast(enabled ? 'AI auto-replies enabled for this account.' : ' AI auto-replies paused.');
+      } catch (error) {
+        toggle.checked = !enabled;
+        showToast(error.message, 'error');
+      } finally {
+        toggle.disabled = !canAdmin;
+      }
+    };
     document.getElementById('inbox-refresh').onclick = loadInbox;
+    document.getElementById('inbox-unread-filter').onclick = () => {
+      inboxUnreadOnly = !inboxUnreadOnly;
+      renderInboxConversationList();
+    };
+    document.getElementById('inbox-back').onclick = () => {
+      document.getElementById('inbox-workspace').classList.remove('conversation-open');
+    };
+    document.getElementById('inbox-text').onkeydown = event => {
+      if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+        event.preventDefault();
+        if (!document.getElementById('inbox-send').disabled) {
+          document.getElementById('inbox-composer').requestSubmit();
+        }
+      }
+    };
+    document.getElementById('inbox-text').oninput = event => {
+      event.target.style.height = 'auto';
+      event.target.style.height = `${Math.min(event.target.scrollHeight, 132)}px`;
+    };
     let inboxSearchTimer = null;
     document.getElementById('inbox-search').oninput = () => {
       clearTimeout(inboxSearchTimer);
@@ -1760,16 +2253,20 @@
     };
     document.getElementById('inbox-composer').onsubmit = async event => {
       event.preventDefault();
-      if (!inboxConversation) return;
+      const text = document.getElementById('inbox-text');
+      const message = text.value.trim();
+      if (!inboxConversation || !message || !canEdit) return;
+      const conversation = { ...inboxConversation };
       const button = event.target.querySelector('button');
       button.disabled = true;
       try {
-        await api(`/api/inbox/${inboxConversation.account_id}/${encodeURIComponent(inboxConversation.id)}/send`, { method: 'POST', body: JSON.stringify({ text: document.getElementById('inbox-text').value }) });
-        document.getElementById('inbox-text').value = '';
-        await openInboxConversation(inboxConversation.account_id, inboxConversation.id, false);
+        await api(`/api/inbox/${conversation.account_id}/${encodeURIComponent(conversation.id)}/send`, { method: 'POST', body: JSON.stringify({ text: message }) });
+        if (inboxConversation && inboxConversation.id === conversation.id &&
+            String(inboxConversation.account_id) === String(conversation.account_id)) text.value = '';
+        await openInboxConversation(conversation.account_id, conversation.id, false);
         await loadInbox();
       } catch (error) { showToast(error.message, 'error'); }
-      finally { button.disabled = false; }
+      finally { button.disabled = !inboxConversation || !canEdit; }
     };
     document.getElementById('import-accounts').onsubmit = async event => {
       event.preventDefault();
@@ -1872,6 +2369,7 @@
       const me = await api('/api/me');
       isMasterAdmin = Boolean(me.is_master_admin);
       canEdit = isMasterAdmin || ['admin', 'member'].includes(me.role);
+      canAdmin = isMasterAdmin || me.role === 'admin';
       const username = String(me.username || 'Team member');
       document.getElementById('user-name').textContent = username;
       document.getElementById('welcome-user-name').textContent = username;
@@ -1879,6 +2377,9 @@
       document.getElementById('user-role').textContent = isMasterAdmin ? 'Master admin' : String(me.role || 'member');
       applyRolePermissions();
       setActivePage(activePage, false);
+      if (activePage === 'inbox') loadAiChatSettings().catch(error => {
+        document.getElementById('ai-chat-status').textContent = `Could not load AI reply settings: ${error.message}`;
+      });
       if (!isMasterAdmin) return;
       const users = await api('/api/team/users');
       document.getElementById('team-users').innerHTML = users.map(user => `<div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-blue-900/60 bg-slate-950/30 p-3"><span>${user.username} <span class="muted text-xs">${user.is_master_admin ? '(master)' : user.is_active ? '' : '(disabled)'}</span></span><span class="flex flex-wrap items-center gap-2">${user.is_master_admin ? '' : `<select class="field rounded px-2 py-1 text-xs" onchange="changeRole(${user.id}, this.value)" ${user.is_active ? '' : 'disabled'}><option ${user.role === 'admin' ? 'selected' : ''}>admin</option><option ${user.role === 'member' ? 'selected' : ''}>member</option><option ${user.role === 'viewer' ? 'selected' : ''}>viewer</option></select><button class="text-xs text-cyan-300" onclick="resetUser(${user.id})">Reset password</button><button class="text-xs text-amber-300" onclick="disableUser(${user.id})" ${user.is_active ? '' : 'disabled'}>Disable</button><button class="text-xs text-rose-300" onclick="deleteUser(${user.id}, '${user.username.replace(/'/g, "\\'")}')">Delete</button>`}</span></div>`).join('');

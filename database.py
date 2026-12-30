@@ -117,6 +117,8 @@ class AccountSettings(Base):
     follow_delay_max_seconds: Mapped[int] = mapped_column(Integer, default=180)
     recent_post_limit: Mapped[int] = mapped_column(Integer, default=10)
     search_keywords: Mapped[str] = mapped_column(String(4000), default="")
+    ai_chat_auto_reply_enabled: Mapped[bool] = mapped_column(Boolean, default=False)
+    ai_chat_enabled_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
 class TargetUser(Base):
@@ -209,6 +211,32 @@ class ChatMessage(Base):
     is_from_account: Mapped[bool] = mapped_column(default=False)
 
 
+class ChatAutoReply(Base):
+    __tablename__ = "chat_auto_replies"
+    __table_args__ = (
+        UniqueConstraint(
+            "account_id",
+            "conversation_id",
+            "incoming_message_id",
+            name="uq_chat_auto_reply_incoming",
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    account_id: Mapped[int] = mapped_column(ForeignKey("bluesky_accounts.id"), index=True)
+    conversation_id: Mapped[str] = mapped_column(String(255), index=True)
+    incoming_message_id: Mapped[str] = mapped_column(String(255))
+    participant_did: Mapped[str] = mapped_column(String(255), default="", index=True)
+    status: Mapped[str] = mapped_column(String(32), default="processing", index=True)
+    response_message_id: Mapped[str] = mapped_column(String(255), default="")
+    error: Mapped[str] = mapped_column(String(500), default="")
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+        index=True,
+    )
+
+
 def create_database(settings: Settings) -> tuple[Any, sessionmaker[Session]]:
     if settings.require_persistent_database and settings.database_url.startswith("sqlite"):
         raise RuntimeError("REQUIRE_PERSISTENT_DATABASE is enabled; configure Railway DATABASE_URL with PostgreSQL")
@@ -240,6 +268,21 @@ def create_database(settings: Settings) -> tuple[Any, sessionmaker[Session]]:
                 connection.execute(
                     text(f"ALTER TABLE bluesky_accounts ADD COLUMN {column_name} {column_definition}")
                 )
+        account_settings_columns = {
+            column["name"] for column in inspect(engine).get_columns("account_settings")
+        }
+        account_settings_migrations = {
+            "ai_chat_auto_reply_enabled": "BOOLEAN DEFAULT FALSE NOT NULL",
+            "ai_chat_enabled_at": (
+                "DATETIME" if engine.dialect.name == "sqlite" else "TIMESTAMP WITH TIME ZONE"
+            ),
+        }
+        for column_name, column_definition in account_settings_migrations.items():
+            if column_name not in account_settings_columns:
+                connection.execute(
+                    text(f"ALTER TABLE account_settings ADD COLUMN {column_name} {column_definition}")
+                )
+        connection.execute(text("DROP INDEX IF EXISTS uq_chat_auto_reply_participant_day"))
         audit_columns = {column["name"] for column in inspect(engine).get_columns("audit_events")}
         audit_migrations = {
             "account_owner_user_id": "INTEGER",
@@ -328,6 +371,7 @@ def remove_account(session: Session, account_id: int) -> bool:
         return False
     session.query(TargetUser).filter(TargetUser.account_id == account_id).delete(synchronize_session=False)
     session.query(AccountSettings).filter(AccountSettings.account_id == account_id).delete(synchronize_session=False)
+    session.query(ChatAutoReply).filter(ChatAutoReply.account_id == account_id).delete(synchronize_session=False)
     session.query(ChatMessage).filter(ChatMessage.account_id == account_id).delete(synchronize_session=False)
     session.query(ChatConversation).filter(ChatConversation.account_id == account_id).delete(synchronize_session=False)
     session.query(FollowbackNotification).filter(FollowbackNotification.account_id == account_id).delete(synchronize_session=False)

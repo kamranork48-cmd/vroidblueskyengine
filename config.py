@@ -1,6 +1,7 @@
 from functools import lru_cache
 from pathlib import Path
 from typing import Annotated
+from urllib.parse import urlsplit
 
 from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
@@ -31,6 +32,10 @@ class Settings(BaseSettings):
     exclude_commission_artists: bool = Field(default=True, validation_alias="EXCLUDE_COMMISSION_ARTISTS")
     artist_keywords: Annotated[list[str], NoDecode] = Field(default_factory=list, validation_alias="ARTIST_KEYWORDS")
     audience_keywords: Annotated[list[str], NoDecode] = Field(default_factory=list, validation_alias="AUDIENCE_KEYWORDS")
+    ollama_base_url: str = Field(default="http://127.0.0.1:11434", validation_alias="OLLAMA_BASE_URL")
+    ollama_model: str = Field(default="llama3.2:3b", validation_alias="OLLAMA_MODEL")
+    ollama_timeout_seconds: int = Field(default=90, ge=5, le=180, validation_alias="OLLAMA_TIMEOUT_SECONDS")
+    portfolio_public_url: str = Field(default="/portfolio", validation_alias="PORTFOLIO_PUBLIC_URL")
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
@@ -48,6 +53,16 @@ class Settings(BaseSettings):
         if value < minimum:
             raise ValueError("FOLLOW_DELAY_MAX_SECONDS must be >= FOLLOW_DELAY_MIN_SECONDS")
         return value
+
+    @field_validator("ollama_base_url")
+    @classmethod
+    def require_local_ollama(cls, value: str) -> str:
+        parsed = urlsplit(value.strip())
+        if parsed.scheme != "http" or parsed.hostname not in {"127.0.0.1", "localhost", "::1"}:
+            raise ValueError("OLLAMA_BASE_URL must use HTTP on localhost; remote model providers are not supported")
+        if parsed.username or parsed.password or parsed.query or parsed.fragment:
+            raise ValueError("OLLAMA_BASE_URL must not include credentials, query parameters, or a fragment")
+        return value.strip().rstrip("/")
 
     @property
     def log_path(self) -> Path:

@@ -1,10 +1,11 @@
 from functools import lru_cache
 from pathlib import Path
 from typing import Annotated
-from urllib.parse import urlsplit
 
 from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
+
+from ollama_url import validate_ollama_base_url
 
 
 class Settings(BaseSettings):
@@ -37,7 +38,12 @@ class Settings(BaseSettings):
     ollama_timeout_seconds: int = Field(default=90, ge=5, le=180, validation_alias="OLLAMA_TIMEOUT_SECONDS")
     portfolio_public_url: str = Field(default="/portfolio", validation_alias="PORTFOLIO_PUBLIC_URL")
 
-    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+        hide_input_in_errors=True,
+    )
 
     @field_validator("search_keywords", mode="before")
     @classmethod
@@ -56,13 +62,8 @@ class Settings(BaseSettings):
 
     @field_validator("ollama_base_url")
     @classmethod
-    def require_local_ollama(cls, value: str) -> str:
-        parsed = urlsplit(value.strip())
-        if parsed.scheme != "http" or parsed.hostname not in {"127.0.0.1", "localhost", "::1"}:
-            raise ValueError("OLLAMA_BASE_URL must use HTTP on localhost; remote model providers are not supported")
-        if parsed.username or parsed.password or parsed.query or parsed.fragment:
-            raise ValueError("OLLAMA_BASE_URL must not include credentials, query parameters, or a fragment")
-        return value.strip().rstrip("/")
+    def validate_ollama_url(cls, value: str) -> str:
+        return validate_ollama_base_url(value)
 
     @property
     def log_path(self) -> Path:

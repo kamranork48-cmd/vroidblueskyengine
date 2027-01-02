@@ -287,7 +287,7 @@ class AutomaticChatReplyTests(unittest.TestCase):
                     incoming_message_id="incoming-1",
                     participant_did="did:plc:prospect",
                     status="failed",
-                    error="Could not reach the local Ollama service",
+                    error="Could not reach the Ollama service",
                     created_at=datetime.now(timezone.utc) - timedelta(minutes=2),
                 )
             )

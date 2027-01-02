@@ -1790,7 +1790,7 @@ async def get_ai_chat_settings(request: Request, account_id: int):
                 if account_settings.ai_chat_enabled_at
                 else None
             ),
-            "provider": "Local Ollama",
+            "provider": "Ollama",
             "model": settings.ollama_model,
             "global_emergency_stop": global_emergency_stop,
             "account_block_reason": account_block_reason,

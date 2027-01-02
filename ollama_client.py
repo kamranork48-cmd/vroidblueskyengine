@@ -1,11 +1,16 @@
 import json
+import threading
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
+
+from ollama_url import validate_ollama_base_url
 
 
 class OllamaError(RuntimeError):
     pass
+
+
+_INFERENCE_LIMIT = threading.BoundedSemaphore(1)
 
 
 REPLY_FORMAT = {
@@ -20,7 +25,7 @@ REPLY_FORMAT = {
 
 class _NoRedirectHandler(HTTPRedirectHandler):
     def redirect_request(self, request, file_pointer, code, message, headers, new_url):
-        raise OllamaError("Local Ollama returned a redirect; redirects are not allowed")
+        raise OllamaError("Ollama returned a redirect; redirects are not allowed")
 
 
 def generate_chat_reply(
@@ -30,19 +35,13 @@ def generate_chat_reply(
     model: str,
     timeout_seconds: int,
 ) -> dict[str, str | bool]:
-    parsed = urlsplit(base_url)
-    if (
-        parsed.scheme != "http"
-        or parsed.hostname not in {"127.0.0.1", "localhost", "::1"}
-        or parsed.username
-        or parsed.password
-        or parsed.query
-        or parsed.fragment
-    ):
-        raise OllamaError("Automatic replies are restricted to a local Ollama server")
+    try:
+        base_url = validate_ollama_base_url(base_url)
+    except ValueError as exc:
+        raise OllamaError(str(exc)) from exc
 
     request = Request(
-        f"{base_url.rstrip('/')}/api/chat",
+        f"{base_url}/api/chat",
         data=json.dumps(
             {
                 "model": model,
@@ -57,33 +56,34 @@ def generate_chat_reply(
     )
     opener = build_opener(ProxyHandler({}), _NoRedirectHandler())
     try:
-        with opener.open(request, timeout=timeout_seconds) as response:
-            result = json.loads(response.read().decode("utf-8"))
+        with _INFERENCE_LIMIT:
+            with opener.open(request, timeout=timeout_seconds) as response:
+                result = json.loads(response.read().decode("utf-8"))
     except OllamaError:
         raise
     except HTTPError as exc:
-        raise OllamaError(f"Local Ollama returned HTTP {exc.code}") from exc
+        raise OllamaError(f"Ollama returned HTTP {exc.code}") from exc
     except (URLError, TimeoutError, OSError) as exc:
-        raise OllamaError("Could not reach the local Ollama service") from exc
+        raise OllamaError("Could not reach the Ollama service") from exc
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-        raise OllamaError("Local Ollama returned an invalid response") from exc
+        raise OllamaError("Ollama returned an invalid response") from exc
 
     if not isinstance(result, dict) or not isinstance(result.get("message"), dict):
-        raise OllamaError("Local Ollama returned an invalid response")
+        raise OllamaError("Ollama returned an invalid response")
     content = result["message"].get("content")
     if not isinstance(content, str):
-        raise OllamaError("Local Ollama response did not contain message text")
+        raise OllamaError("Ollama response did not contain message text")
     try:
         parsed_content = json.loads(content)
     except json.JSONDecodeError as exc:
-        raise OllamaError("Local model response was not valid JSON") from exc
+        raise OllamaError("Ollama model response was not valid JSON") from exc
 
     if not isinstance(parsed_content, dict):
-        raise OllamaError("Local model response must be a JSON object")
+        raise OllamaError("Ollama model response must be a JSON object")
     reply = parsed_content.get("reply")
     if not isinstance(reply, str):
-        raise OllamaError("Local model response is missing the reply field")
+        raise OllamaError("Ollama model response is missing the reply field")
     reply = reply.strip()
     if len(reply) > 500:
-        raise OllamaError("Local model response exceeded the reply length limit")
+        raise OllamaError("Ollama model response exceeded the reply length limit")
     return {"reply": reply}
